@@ -1,0 +1,1523 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Analisis Exploratorio de los datos &#8212; Informe - Modelos de Clasificacion</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'analisis_exploratorio';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Split de los datos" href="split_procesamiento.html" />
+    <link rel="prev" title="Introduccion a los datos" href="introduccion_a_las_variables.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logoUN.png" class="logo__image only-light" alt="Informe - Modelos de Clasificacion - Home"/>
+    <script>document.write(`<img src="_static/logoUN.png" class="logo__image only-dark" alt="Informe - Modelos de Clasificacion - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Presentacion
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="introduccion_a_las_variables.html">Introduccion a los datos</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Analisis Exploratorio de los datos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="split_procesamiento.html">Split de los datos</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="logistic.html">Logistic Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="knn.html">KNN</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ridge.html">Ridge</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lasso.html">Lasso</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bayes.html">Bayes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="randomforest.html">Random Forest</a></li>
+<li class="toctree-l1"><a class="reference internal" href="XGBoost.html">XGBoost</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2Fanalisis_exploratorio.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/analisis_exploratorio.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Analisis Exploratorio de los datos</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#importacion-de-librerias">Importacion de librerias</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cargado-de-datos-desde-la-red">Cargado de datos desde la red</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#funciones-usadas">Funciones usadas</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-general-del-dataset">Analisis general del dataset</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-univariado">Analisis univariado</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-bivariado">Analisis Bivariado</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-de-correlacion">Analisis de correlacion</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="analisis-exploratorio-de-los-datos">
+<h1>Analisis Exploratorio de los datos<a class="headerlink" href="#analisis-exploratorio-de-los-datos" title="Link to this heading">#</a></h1>
+<section id="importacion-de-librerias">
+<h2>Importacion de librerias<a class="headerlink" href="#importacion-de-librerias" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">chi2_contingency</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s1">&#39;ignore&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="cargado-de-datos-desde-la-red">
+<h2>Cargado de datos desde la red<a class="headerlink" href="#cargado-de-datos-desde-la-red" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_url</span><span class="o">=</span><span class="s1">&#39;https://docs.google.com/spreadsheets/d/1NJiaIRABEh1mJrqzP6bAYBkhBruBwUUzplHdXViv9-g/export?format=csv&#39;</span>
+<span class="n">df</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">df_url</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Patient_ID</th>
+      <th>Age</th>
+      <th>Gender</th>
+      <th>Country</th>
+      <th>Ethnicity</th>
+      <th>Family_History</th>
+      <th>Radiation_Exposure</th>
+      <th>Iodine_Deficiency</th>
+      <th>Smoking</th>
+      <th>Obesity</th>
+      <th>Diabetes</th>
+      <th>TSH_Level</th>
+      <th>T3_Level</th>
+      <th>T4_Level</th>
+      <th>Nodule_Size</th>
+      <th>Thyroid_Cancer_Risk</th>
+      <th>Diagnosis</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>66</td>
+      <td>Male</td>
+      <td>Russia</td>
+      <td>Caucasian</td>
+      <td>No</td>
+      <td>Yes</td>
+      <td>No</td>
+      <td>No</td>
+      <td>No</td>
+      <td>No</td>
+      <td>9.37</td>
+      <td>1.67</td>
+      <td>6.16</td>
+      <td>1.08</td>
+      <td>Low</td>
+      <td>Benign</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+      <td>29</td>
+      <td>Male</td>
+      <td>Germany</td>
+      <td>Hispanic</td>
+      <td>No</td>
+      <td>Yes</td>
+      <td>No</td>
+      <td>No</td>
+      <td>No</td>
+      <td>No</td>
+      <td>1.83</td>
+      <td>1.73</td>
+      <td>10.54</td>
+      <td>4.05</td>
+      <td>Low</td>
+      <td>Benign</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3</td>
+      <td>86</td>
+      <td>Male</td>
+      <td>Nigeria</td>
+      <td>Caucasian</td>
+      <td>No</td>
+      <td>No</td>
+      <td>No</td>
+      <td>No</td>
+      <td>No</td>
+      <td>No</td>
+      <td>6.26</td>
+      <td>2.59</td>
+      <td>10.57</td>
+      <td>4.61</td>
+      <td>Low</td>
+      <td>Benign</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>4</td>
+      <td>75</td>
+      <td>Female</td>
+      <td>India</td>
+      <td>Asian</td>
+      <td>No</td>
+      <td>No</td>
+      <td>No</td>
+      <td>No</td>
+      <td>No</td>
+      <td>No</td>
+      <td>4.10</td>
+      <td>2.62</td>
+      <td>11.04</td>
+      <td>2.46</td>
+      <td>Medium</td>
+      <td>Benign</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>5</td>
+      <td>35</td>
+      <td>Female</td>
+      <td>Germany</td>
+      <td>African</td>
+      <td>Yes</td>
+      <td>Yes</td>
+      <td>No</td>
+      <td>No</td>
+      <td>No</td>
+      <td>No</td>
+      <td>9.10</td>
+      <td>2.11</td>
+      <td>10.71</td>
+      <td>2.11</td>
+      <td>High</td>
+      <td>Benign</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="funciones-usadas">
+<h2>Funciones usadas<a class="headerlink" href="#funciones-usadas" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">Summary</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">sheet</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Hoja: </span><span class="si">{</span><span class="n">sheet</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="c1"># Crear la tabla de resumen</span>
+    <span class="n">resumen</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">&quot;Cantidad de filas&quot;</span><span class="p">:</span> <span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+        <span class="s2">&quot;Cantidad de columnas&quot;</span><span class="p">:</span> <span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+        <span class="s2">&quot;Datos faltantes&quot;</span><span class="p">:</span> <span class="n">data</span><span class="o">.</span><span class="n">isnull</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span>
+        <span class="s2">&quot;Filas duplicadas&quot;</span><span class="p">:</span> <span class="n">data</span><span class="o">.</span><span class="n">duplicated</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="p">}</span>
+
+    <span class="c1"># Convertir el resumen en un DataFrame</span>
+    <span class="n">ResumenHoja</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">resumen</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Resumen&quot;</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Resumen:&quot;</span><span class="p">)</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">ResumenHoja</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Encabezado:&quot;</span><span class="p">)</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">graficar_distribuciones</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">columnas</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">30</span><span class="p">):</span>
+    <span class="n">sns</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">style</span><span class="o">=</span><span class="s2">&quot;whitegrid&quot;</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="s2">&quot;muted&quot;</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">columnas</span><span class="p">)</span>
+    
+    <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">nrows</span><span class="o">=</span><span class="n">n</span><span class="p">,</span> <span class="n">ncols</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">4</span><span class="o">*</span><span class="n">n</span><span class="p">))</span>
+    
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">col</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">columnas</span><span class="p">):</span>
+        <span class="c1"># Histograma con KDE</span>
+        <span class="n">sns</span><span class="o">.</span><span class="n">histplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="n">col</span><span class="p">,</span> <span class="n">kde</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="n">bins</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;skyblue&quot;</span><span class="p">)</span>
+        <span class="n">axes</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Histograma de </span><span class="si">{</span><span class="n">col</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+        <span class="n">axes</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+        <span class="n">axes</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;Frecuencia&quot;</span><span class="p">)</span>
+        
+        <span class="c1"># Boxplot</span>
+        <span class="n">sns</span><span class="o">.</span><span class="n">boxplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="n">col</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;lightcoral&quot;</span><span class="p">)</span>
+        <span class="n">axes</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Boxplot de </span><span class="si">{</span><span class="n">col</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+        <span class="n">axes</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+    
+    <span class="n">plt</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="s2">&quot;Distribuciones de variables numéricas&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">1.02</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">graficar_categoricas</span><span class="p">(</span><span class="n">df</span><span class="p">,</span><span class="n">cat</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">col</span>  <span class="ow">in</span> <span class="n">cat</span><span class="p">:</span>
+        <span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span>
+        <span class="n">sns</span><span class="o">.</span><span class="n">countplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="n">col</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Distribución de </span><span class="si">{</span><span class="n">col</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">xticks</span><span class="p">(</span><span class="n">rotation</span><span class="o">=</span><span class="mi">45</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">analisis_bivariado_numericas</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">target</span><span class="p">):</span>
+    <span class="n">num_cols</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">select_dtypes</span><span class="p">(</span><span class="n">include</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;int64&#39;</span><span class="p">,</span> <span class="s1">&#39;float64&#39;</span><span class="p">])</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">&quot;ignore&quot;</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">num_cols</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">===== Análisis bivariado: </span><span class="si">{</span><span class="n">col</span><span class="si">}</span><span class="s2"> vs </span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2"> =====</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+        
+        <span class="c1"># Boxplot</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="mi">4</span><span class="p">))</span>
+        <span class="n">sns</span><span class="o">.</span><span class="n">boxplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="n">target</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">col</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">col</span><span class="si">}</span><span class="s2"> vs </span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2"> (Boxplot)&quot;</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">analisis_bivariado_categoricas</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">target</span><span class="p">):</span>
+    <span class="n">cat_cols</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">select_dtypes</span><span class="p">(</span><span class="n">include</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;object&#39;</span><span class="p">,</span> <span class="s1">&#39;category&#39;</span><span class="p">])</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">&quot;ignore&quot;</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">cat_cols</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">===== Análisis bivariado: </span><span class="si">{</span><span class="n">col</span><span class="si">}</span><span class="s2"> vs </span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2"> =====</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">tabla</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">crosstab</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">],</span> <span class="n">df</span><span class="p">[</span><span class="n">target</span><span class="p">])</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Frecuencias absolutas:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">tabla</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Frecuencias relativas (%):</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> 
+              <span class="n">tabla</span><span class="o">.</span><span class="n">div</span><span class="p">(</span><span class="n">tabla</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="mi">4</span><span class="p">))</span>
+        <span class="n">sns</span><span class="o">.</span><span class="n">countplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="n">col</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="n">target</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">col</span><span class="si">}</span><span class="s2"> vs </span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">xticks</span><span class="p">(</span><span class="n">rotation</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="mi">4</span><span class="p">))</span>
+        <span class="n">sns</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span><span class="n">tabla</span><span class="p">,</span> <span class="n">annot</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s2">&quot;d&quot;</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;Blues&quot;</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Heatmap </span><span class="si">{</span><span class="n">col</span><span class="si">}</span><span class="s2"> vs </span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Función para calcular Cramér&#39;s V</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">cramers_v</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+    <span class="n">confusion_matrix</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">crosstab</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+    <span class="n">chi2</span> <span class="o">=</span> <span class="n">chi2_contingency</span><span class="p">(</span><span class="n">confusion_matrix</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">confusion_matrix</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="n">phi2</span> <span class="o">=</span> <span class="n">chi2</span> <span class="o">/</span> <span class="n">n</span>
+    <span class="n">r</span><span class="p">,</span> <span class="n">k</span> <span class="o">=</span> <span class="n">confusion_matrix</span><span class="o">.</span><span class="n">shape</span>
+    <span class="n">phi2corr</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">phi2</span> <span class="o">-</span> <span class="p">(</span><span class="n">k</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="n">r</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">))</span>    
+    <span class="n">rcorr</span> <span class="o">=</span> <span class="n">r</span> <span class="o">-</span> <span class="p">(</span><span class="n">r</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="o">/</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">kcorr</span> <span class="o">=</span> <span class="n">k</span> <span class="o">-</span> <span class="p">(</span><span class="n">k</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="o">/</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">phi2corr</span> <span class="o">/</span> <span class="nb">min</span><span class="p">((</span><span class="n">kcorr</span><span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="n">rcorr</span><span class="o">-</span><span class="mi">1</span><span class="p">)))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Función para crear la matriz de correlación categórica</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">categorical_corr_matrix</span><span class="p">(</span><span class="n">df</span><span class="p">):</span>
+    <span class="n">cat_cols</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">select_dtypes</span><span class="p">(</span><span class="n">include</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;object&#39;</span><span class="p">,</span> <span class="s1">&#39;category&#39;</span><span class="p">])</span><span class="o">.</span><span class="n">columns</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">cat_cols</span><span class="p">)</span>
+    <span class="n">corr_matrix</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">)),</span> <span class="n">index</span><span class="o">=</span><span class="n">cat_cols</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">cat_cols</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+            <span class="n">v</span> <span class="o">=</span> <span class="n">cramers_v</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">cat_cols</span><span class="p">[</span><span class="n">i</span><span class="p">]],</span> <span class="n">df</span><span class="p">[</span><span class="n">cat_cols</span><span class="p">[</span><span class="n">j</span><span class="p">]])</span>
+            <span class="n">corr_matrix</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">v</span>
+            <span class="n">corr_matrix</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">j</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">v</span>
+    <span class="k">return</span> <span class="n">corr_matrix</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="analisis-general-del-dataset">
+<h2>Analisis general del dataset<a class="headerlink" href="#analisis-general-del-dataset" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Summary</span><span class="p">(</span><span class="n">df</span><span class="p">,</span><span class="s1">&#39;Datos pacientes&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Hoja: Datos pacientes
+
+Resumen:
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Cantidad de filas</th>
+      <th>Cantidad de columnas</th>
+      <th>Datos faltantes</th>
+      <th>Filas duplicadas</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Resumen</th>
+      <td>212691</td>
+      <td>17</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Encabezado:
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Patient_ID</th>
+      <th>Age</th>
+      <th>Gender</th>
+      <th>Country</th>
+      <th>Ethnicity</th>
+      <th>Family_History</th>
+      <th>Radiation_Exposure</th>
+      <th>Iodine_Deficiency</th>
+      <th>Smoking</th>
+      <th>Obesity</th>
+      <th>Diabetes</th>
+      <th>TSH_Level</th>
+      <th>T3_Level</th>
+      <th>T4_Level</th>
+      <th>Nodule_Size</th>
+      <th>Thyroid_Cancer_Risk</th>
+      <th>Diagnosis</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>66</td>
+      <td>Male</td>
+      <td>Russia</td>
+      <td>Caucasian</td>
+      <td>No</td>
+      <td>Yes</td>
+      <td>No</td>
+      <td>No</td>
+      <td>No</td>
+      <td>No</td>
+      <td>9.37</td>
+      <td>1.67</td>
+      <td>6.16</td>
+      <td>1.08</td>
+      <td>Low</td>
+      <td>Benign</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+      <td>29</td>
+      <td>Male</td>
+      <td>Germany</td>
+      <td>Hispanic</td>
+      <td>No</td>
+      <td>Yes</td>
+      <td>No</td>
+      <td>No</td>
+      <td>No</td>
+      <td>No</td>
+      <td>1.83</td>
+      <td>1.73</td>
+      <td>10.54</td>
+      <td>4.05</td>
+      <td>Low</td>
+      <td>Benign</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3</td>
+      <td>86</td>
+      <td>Male</td>
+      <td>Nigeria</td>
+      <td>Caucasian</td>
+      <td>No</td>
+      <td>No</td>
+      <td>No</td>
+      <td>No</td>
+      <td>No</td>
+      <td>No</td>
+      <td>6.26</td>
+      <td>2.59</td>
+      <td>10.57</td>
+      <td>4.61</td>
+      <td>Low</td>
+      <td>Benign</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>4</td>
+      <td>75</td>
+      <td>Female</td>
+      <td>India</td>
+      <td>Asian</td>
+      <td>No</td>
+      <td>No</td>
+      <td>No</td>
+      <td>No</td>
+      <td>No</td>
+      <td>No</td>
+      <td>4.10</td>
+      <td>2.62</td>
+      <td>11.04</td>
+      <td>2.46</td>
+      <td>Medium</td>
+      <td>Benign</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>5</td>
+      <td>35</td>
+      <td>Female</td>
+      <td>Germany</td>
+      <td>African</td>
+      <td>Yes</td>
+      <td>Yes</td>
+      <td>No</td>
+      <td>No</td>
+      <td>No</td>
+      <td>No</td>
+      <td>9.10</td>
+      <td>2.11</td>
+      <td>10.71</td>
+      <td>2.11</td>
+      <td>High</td>
+      <td>Benign</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Patient_ID</th>
+      <th>Age</th>
+      <th>TSH_Level</th>
+      <th>T3_Level</th>
+      <th>T4_Level</th>
+      <th>Nodule_Size</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>count</th>
+      <td>212691.00000</td>
+      <td>212691.000000</td>
+      <td>212691.000000</td>
+      <td>212691.000000</td>
+      <td>212691.000000</td>
+      <td>212691.000000</td>
+    </tr>
+    <tr>
+      <th>mean</th>
+      <td>106346.00000</td>
+      <td>51.918497</td>
+      <td>5.045102</td>
+      <td>2.001727</td>
+      <td>8.246204</td>
+      <td>2.503403</td>
+    </tr>
+    <tr>
+      <th>std</th>
+      <td>61398.74739</td>
+      <td>21.632815</td>
+      <td>2.860264</td>
+      <td>0.866248</td>
+      <td>2.164188</td>
+      <td>1.444631</td>
+    </tr>
+    <tr>
+      <th>min</th>
+      <td>1.00000</td>
+      <td>15.000000</td>
+      <td>0.100000</td>
+      <td>0.500000</td>
+      <td>4.500000</td>
+      <td>0.000000</td>
+    </tr>
+    <tr>
+      <th>25%</th>
+      <td>53173.50000</td>
+      <td>33.000000</td>
+      <td>2.570000</td>
+      <td>1.250000</td>
+      <td>6.370000</td>
+      <td>1.250000</td>
+    </tr>
+    <tr>
+      <th>50%</th>
+      <td>106346.00000</td>
+      <td>52.000000</td>
+      <td>5.040000</td>
+      <td>2.000000</td>
+      <td>8.240000</td>
+      <td>2.510000</td>
+    </tr>
+    <tr>
+      <th>75%</th>
+      <td>159518.50000</td>
+      <td>71.000000</td>
+      <td>7.520000</td>
+      <td>2.750000</td>
+      <td>10.120000</td>
+      <td>3.760000</td>
+    </tr>
+    <tr>
+      <th>max</th>
+      <td>212691.00000</td>
+      <td>89.000000</td>
+      <td>10.000000</td>
+      <td>3.500000</td>
+      <td>12.000000</td>
+      <td>5.000000</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">Thyroid_Cancer_Risk</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Thyroid_Cancer_Risk
+Low       108388
+Medium     72400
+High       31903
+Name: count, dtype: int64
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">sns</span><span class="o">.</span><span class="n">set_style</span><span class="p">(</span><span class="s2">&quot;whitegrid&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;Conteo de Riesgo de cancer&#39;</span><span class="p">)</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">countplot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">df</span><span class="o">.</span><span class="n">Thyroid_Cancer_Risk</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;Thyroid Cancer Risk&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;Frecuencia&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/b12fe1d725803bb7dec47abc5e04325a8a69eeb9afd1226a3efc72ec135b4fbb.png" src="_images/b12fe1d725803bb7dec47abc5e04325a8a69eeb9afd1226a3efc72ec135b4fbb.png" />
+</div>
+</div>
+<p>podemos observar que el dataset esta desbalanceado, tomaremos en cuenta esto mas adelante</p>
+</section>
+<section id="analisis-univariado">
+<h2>Analisis univariado<a class="headerlink" href="#analisis-univariado" title="Link to this heading">#</a></h2>
+<p>realizamod el analisis univariado mostrando las graficas de numericas y categoricas</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">numericas</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Age&#39;</span><span class="p">,</span> <span class="s1">&#39;TSH_Level&#39;</span><span class="p">,</span> <span class="s1">&#39;T3_Level&#39;</span><span class="p">,</span> <span class="s1">&#39;T4_Level&#39;</span><span class="p">,</span> <span class="s1">&#39;Nodule_Size&#39;</span><span class="p">]</span>
+<span class="n">graficar_distribuciones</span><span class="p">(</span><span class="n">df</span><span class="p">,</span><span class="n">numericas</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/a4c7817f4a5e4b3735e8c7c135019f71b231caae6efe8300e2b7cc672cc4cb2c.png" src="_images/a4c7817f4a5e4b3735e8c7c135019f71b231caae6efe8300e2b7cc672cc4cb2c.png" />
+</div>
+</div>
+<p>se realiza lo mismo para las variables categoricas</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">categoricas</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Gender&#39;</span><span class="p">,</span> <span class="s1">&#39;Country&#39;</span><span class="p">,</span> <span class="s1">&#39;Ethnicity&#39;</span><span class="p">,</span> <span class="s1">&#39;Family_History&#39;</span><span class="p">,</span> <span class="s1">&#39;Radiation_Exposure&#39;</span><span class="p">,</span>
+               <span class="s1">&#39;Iodine_Deficiency&#39;</span><span class="p">,</span> <span class="s1">&#39;Smoking&#39;</span><span class="p">,</span> <span class="s1">&#39;Obesity&#39;</span><span class="p">,</span> <span class="s1">&#39;Diabetes&#39;</span><span class="p">,</span> <span class="s1">&#39;Diagnosis&#39;</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">graficar_categoricas</span><span class="p">(</span><span class="n">df</span><span class="p">,</span><span class="n">categoricas</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/43ebe46b2e53848bf779eba6bfcfdb05c76bfe0e5bcc21b7143ae1bf6c0f3be6.png" src="_images/43ebe46b2e53848bf779eba6bfcfdb05c76bfe0e5bcc21b7143ae1bf6c0f3be6.png" />
+<img alt="_images/c0da8a5899ae43ec265261d8e5620883b854bd96a2750f1d5954b5ec7c7940f7.png" src="_images/c0da8a5899ae43ec265261d8e5620883b854bd96a2750f1d5954b5ec7c7940f7.png" />
+<img alt="_images/15c7140e3fd513b623ef93e3495c62c50e3b6a5ca59c47226285434d913efd04.png" src="_images/15c7140e3fd513b623ef93e3495c62c50e3b6a5ca59c47226285434d913efd04.png" />
+<img alt="_images/22da36981daac42230281fbd464c26dbfed6ab0cb3ba57eb1c9c8f7eee6a6475.png" src="_images/22da36981daac42230281fbd464c26dbfed6ab0cb3ba57eb1c9c8f7eee6a6475.png" />
+<img alt="_images/42f7eca72e2000d384b6200d951c9468f6de212e3361802ccec9e3f3cbc258ea.png" src="_images/42f7eca72e2000d384b6200d951c9468f6de212e3361802ccec9e3f3cbc258ea.png" />
+<img alt="_images/8ec28479976d17ab8803899f3e99a1251af84c906ebd6f50b39b861dce3bddd0.png" src="_images/8ec28479976d17ab8803899f3e99a1251af84c906ebd6f50b39b861dce3bddd0.png" />
+<img alt="_images/3b4c18da3b9efad16a270ea8d6ce3903a8865c661098c1272e5651e65fad18ca.png" src="_images/3b4c18da3b9efad16a270ea8d6ce3903a8865c661098c1272e5651e65fad18ca.png" />
+<img alt="_images/8798cbab432b3a19f548e6c261eb2f4e3ab84d4e7cb12eec363a472b51c79075.png" src="_images/8798cbab432b3a19f548e6c261eb2f4e3ab84d4e7cb12eec363a472b51c79075.png" />
+<img alt="_images/8725a6331f8d474d38a094f2edadd8fd4e6eacf7f49f927d8e44c2080828017b.png" src="_images/8725a6331f8d474d38a094f2edadd8fd4e6eacf7f49f927d8e44c2080828017b.png" />
+<img alt="_images/3531a5ab7e36974ceee73dee975cd9d5eecef9a564fc1fcfefaf0cb795c58899.png" src="_images/3531a5ab7e36974ceee73dee975cd9d5eecef9a564fc1fcfefaf0cb795c58899.png" />
+</div>
+</div>
+</section>
+<section id="analisis-bivariado">
+<h2>Analisis Bivariado<a class="headerlink" href="#analisis-bivariado" title="Link to this heading">#</a></h2>
+<p>Realizamos el analisis bivariado de las variables numericas y categoricas</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">analisis_bivariado_numericas</span><span class="p">(</span><span class="n">df</span><span class="p">,</span><span class="s1">&#39;Thyroid_Cancer_Risk&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== Análisis bivariado: Patient_ID vs Thyroid_Cancer_Risk =====
+</pre></div>
+</div>
+<img alt="_images/2aa436373181919a9893e7dec5f9775994a428245406a93838a20b24176e018a.png" src="_images/2aa436373181919a9893e7dec5f9775994a428245406a93838a20b24176e018a.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== Análisis bivariado: Age vs Thyroid_Cancer_Risk =====
+</pre></div>
+</div>
+<img alt="_images/58fff8a04c067729432a8be113edabd7356f91b390a5cd25b52b3dc35b28a608.png" src="_images/58fff8a04c067729432a8be113edabd7356f91b390a5cd25b52b3dc35b28a608.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== Análisis bivariado: TSH_Level vs Thyroid_Cancer_Risk =====
+</pre></div>
+</div>
+<img alt="_images/77f4b25d955abe6095c13566daac9a3e5211e46be26523038006e66aaa0f2ef5.png" src="_images/77f4b25d955abe6095c13566daac9a3e5211e46be26523038006e66aaa0f2ef5.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== Análisis bivariado: T3_Level vs Thyroid_Cancer_Risk =====
+</pre></div>
+</div>
+<img alt="_images/cac956587297aaa6cfa0d1bc56975041ca1e1e71ef045a1e8653dd343bc32223.png" src="_images/cac956587297aaa6cfa0d1bc56975041ca1e1e71ef045a1e8653dd343bc32223.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== Análisis bivariado: T4_Level vs Thyroid_Cancer_Risk =====
+</pre></div>
+</div>
+<img alt="_images/f8e9be7d96d72f66ffbe51bfad629f61d45a23fa4747e65150b2462c98774df8.png" src="_images/f8e9be7d96d72f66ffbe51bfad629f61d45a23fa4747e65150b2462c98774df8.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== Análisis bivariado: Nodule_Size vs Thyroid_Cancer_Risk =====
+</pre></div>
+</div>
+<img alt="_images/c9b1169078a9395a5b3845702d9cf50c4b117df14713431dde3871887a626cd8.png" src="_images/c9b1169078a9395a5b3845702d9cf50c4b117df14713431dde3871887a626cd8.png" />
+</div>
+</div>
+<p>Se realizan comparaciones entre la variable objetivo y las categoricas y se examina el numero de personas que pertenecen a cada una de las categorias con respecto a las otras variables</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">analisis_bivariado_categoricas</span><span class="p">(</span><span class="n">df</span><span class="p">,</span><span class="s1">&#39;Thyroid_Cancer_Risk&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== Análisis bivariado: Gender vs Thyroid_Cancer_Risk =====
+
+Frecuencias absolutas:
+ Thyroid_Cancer_Risk   High    Low  Medium
+Gender                                   
+Female               19297  64791   43439
+Male                 12606  43597   28961
+
+Frecuencias relativas (%):
+ Thyroid_Cancer_Risk  High   Low  Medium
+Gender                                 
+Female               0.15  0.51    0.34
+Male                 0.15  0.51    0.34
+</pre></div>
+</div>
+<img alt="_images/bb834fbd20783c1a876a737273faffb7afc34d8f325ec07298c0720afa3c4aee.png" src="_images/bb834fbd20783c1a876a737273faffb7afc34d8f325ec07298c0720afa3c4aee.png" />
+<img alt="_images/ade12853d62084fbaee736bd61e66031b4ad02550cfedb9d127c5df34b6e994a.png" src="_images/ade12853d62084fbaee736bd61e66031b4ad02550cfedb9d127c5df34b6e994a.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== Análisis bivariado: Country vs Thyroid_Cancer_Risk =====
+
+Frecuencias absolutas:
+ Thyroid_Cancer_Risk   High    Low  Medium
+Country                                  
+Brazil                2308  11354    7751
+China                 3469  17140   11369
+Germany               1117   5704    3736
+India                13965  17117   11414
+Japan                 1697   9108    6062
+Nigeria               3357  17076   11485
+Russia                2226  11462    7609
+South Korea           1571   7943    5451
+UK                    1107   5803    3732
+USA                   1086   5681    3791
+
+Frecuencias relativas (%):
+ Thyroid_Cancer_Risk  High   Low  Medium
+Country                                
+Brazil               0.11  0.53    0.36
+China                0.11  0.54    0.36
+Germany              0.11  0.54    0.35
+India                0.33  0.40    0.27
+Japan                0.10  0.54    0.36
+Nigeria              0.11  0.53    0.36
+Russia               0.10  0.54    0.36
+South Korea          0.10  0.53    0.36
+UK                   0.10  0.55    0.35
+USA                  0.10  0.54    0.36
+</pre></div>
+</div>
+<img alt="_images/3161c6e69115fbbe4e4a05405bbbc4827636383af8465a313b2d720f78cd5907.png" src="_images/3161c6e69115fbbe4e4a05405bbbc4827636383af8465a313b2d720f78cd5907.png" />
+<img alt="_images/8a3951f206f6d43976107dd62428c2d0c53081272f6513c4d8ccae37b1218111.png" src="_images/8a3951f206f6d43976107dd62428c2d0c53081272f6513c4d8ccae37b1218111.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== Análisis bivariado: Ethnicity vs Thyroid_Cancer_Risk =====
+
+Frecuencias absolutas:
+ Thyroid_Cancer_Risk   High    Low  Medium
+Ethnicity                                
+African               8209  20618   13587
+Asian                17829  21254   14178
+Caucasian             3200  36201   24268
+Hispanic              1575  18270   12167
+Middle Eastern        1090  12045    8200
+
+Frecuencias relativas (%):
+ Thyroid_Cancer_Risk  High   Low  Medium
+Ethnicity                              
+African              0.19  0.49    0.32
+Asian                0.33  0.40    0.27
+Caucasian            0.05  0.57    0.38
+Hispanic             0.05  0.57    0.38
+Middle Eastern       0.05  0.56    0.38
+</pre></div>
+</div>
+<img alt="_images/40161c817676c2441ef91b320369ec6e51c65cced2dfb150896d28c45fb188b6.png" src="_images/40161c817676c2441ef91b320369ec6e51c65cced2dfb150896d28c45fb188b6.png" />
+<img alt="_images/081fd2f74d5847c19d1fedcafb2a051e442ee78d361ceec2535480965803f738.png" src="_images/081fd2f74d5847c19d1fedcafb2a051e442ee78d361ceec2535480965803f738.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== Análisis bivariado: Family_History vs Thyroid_Cancer_Risk =====
+
+Frecuencias absolutas:
+ Thyroid_Cancer_Risk   High    Low  Medium
+Family_History                           
+No                   11676  82242   54948
+Yes                  20227  26146   17452
+
+Frecuencias relativas (%):
+ Thyroid_Cancer_Risk  High   Low  Medium
+Family_History                         
+No                   0.08  0.55    0.37
+Yes                  0.32  0.41    0.27
+</pre></div>
+</div>
+<img alt="_images/02fa81facb170cd75d5157de367f0dea9dda53d723d1022e1c5891195fa3b846.png" src="_images/02fa81facb170cd75d5157de367f0dea9dda53d723d1022e1c5891195fa3b846.png" />
+<img alt="_images/9aae67a6efa59107923da0d4f74fa6e2ca5cfaa05f493943628c46893a222936.png" src="_images/9aae67a6efa59107923da0d4f74fa6e2ca5cfaa05f493943628c46893a222936.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== Análisis bivariado: Radiation_Exposure vs Thyroid_Cancer_Risk =====
+
+Frecuencias absolutas:
+ Thyroid_Cancer_Risk   High    Low  Medium
+Radiation_Exposure                       
+No                   22033  95171   63627
+Yes                   9870  13217    8773
+
+Frecuencias relativas (%):
+ Thyroid_Cancer_Risk  High   Low  Medium
+Radiation_Exposure                     
+No                   0.12  0.53    0.35
+Yes                  0.31  0.41    0.28
+</pre></div>
+</div>
+<img alt="_images/9dc40d0652e66610c8066b0bd56392a41d4009677bd80f81ef6bae86d95824c7.png" src="_images/9dc40d0652e66610c8066b0bd56392a41d4009677bd80f81ef6bae86d95824c7.png" />
+<img alt="_images/c212b8583b1a102831cb5d7cad0475a0d617ef15e767c49038061f955008f55d.png" src="_images/c212b8583b1a102831cb5d7cad0475a0d617ef15e767c49038061f955008f55d.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== Análisis bivariado: Iodine_Deficiency vs Thyroid_Cancer_Risk =====
+
+Frecuencias absolutas:
+ Thyroid_Cancer_Risk   High    Low  Medium
+Iodine_Deficiency                        
+No                   16846  85630   57197
+Yes                  15057  22758   15203
+
+Frecuencias relativas (%):
+ Thyroid_Cancer_Risk  High   Low  Medium
+Iodine_Deficiency                      
+No                   0.11  0.54    0.36
+Yes                  0.28  0.43    0.29
+</pre></div>
+</div>
+<img alt="_images/aeab831cdef9e305114d3e6cd8ec6443d595f23f3fd306bb96619226d8b1746b.png" src="_images/aeab831cdef9e305114d3e6cd8ec6443d595f23f3fd306bb96619226d8b1746b.png" />
+<img alt="_images/cad25a20c74ddd839a95b3f5c230f530eabff5d30e753fcee03cddc5267b14c0.png" src="_images/cad25a20c74ddd839a95b3f5c230f530eabff5d30e753fcee03cddc5267b14c0.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== Análisis bivariado: Smoking vs Thyroid_Cancer_Risk =====
+
+Frecuencias absolutas:
+ Thyroid_Cancer_Risk   High    Low  Medium
+Smoking                                  
+No                   25534  86658   58068
+Yes                   6369  21730   14332
+
+Frecuencias relativas (%):
+ Thyroid_Cancer_Risk  High   Low  Medium
+Smoking                                
+No                   0.15  0.51    0.34
+Yes                  0.15  0.51    0.34
+</pre></div>
+</div>
+<img alt="_images/476364615acf76872544bd83e19a5756dd295b4728591cc2cc0acff456d4da69.png" src="_images/476364615acf76872544bd83e19a5756dd295b4728591cc2cc0acff456d4da69.png" />
+<img alt="_images/c4f788cdb53f02a489a8367a7c9cc33bbbee6ac9cea055f3307086423e80db48.png" src="_images/c4f788cdb53f02a489a8367a7c9cc33bbbee6ac9cea055f3307086423e80db48.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== Análisis bivariado: Obesity vs Thyroid_Cancer_Risk =====
+
+Frecuencias absolutas:
+ Thyroid_Cancer_Risk   High    Low  Medium
+Obesity                                  
+No                   22430  75766   50609
+Yes                   9473  32622   21791
+
+Frecuencias relativas (%):
+ Thyroid_Cancer_Risk  High   Low  Medium
+Obesity                                
+No                   0.15  0.51    0.34
+Yes                  0.15  0.51    0.34
+</pre></div>
+</div>
+<img alt="_images/0bf8fbb94217ea43422a20cfa2d51cad4369ff0edda61570d63622d44594e9d9.png" src="_images/0bf8fbb94217ea43422a20cfa2d51cad4369ff0edda61570d63622d44594e9d9.png" />
+<img alt="_images/4826edff75309f680966fcc6e8cb249b042a89474f9f3eda3ad0a1d9d5e1ce3e.png" src="_images/4826edff75309f680966fcc6e8cb249b042a89474f9f3eda3ad0a1d9d5e1ce3e.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== Análisis bivariado: Diabetes vs Thyroid_Cancer_Risk =====
+
+Frecuencias absolutas:
+ Thyroid_Cancer_Risk   High    Low  Medium
+Diabetes                                 
+No                   25497  86602   57999
+Yes                   6406  21786   14401
+
+Frecuencias relativas (%):
+ Thyroid_Cancer_Risk  High   Low  Medium
+Diabetes                               
+No                   0.15  0.51    0.34
+Yes                  0.15  0.51    0.34
+</pre></div>
+</div>
+<img alt="_images/907bce1f0a9e3b564caca782174f924fcde167d6ad7ec27940dc5f344a10e4c0.png" src="_images/907bce1f0a9e3b564caca782174f924fcde167d6ad7ec27940dc5f344a10e4c0.png" />
+<img alt="_images/eae9a6e8c791f1fe7dbc690c220592e9fb0d23bbfd62aff8fba5a9b18dfcadd9.png" src="_images/eae9a6e8c791f1fe7dbc690c220592e9fb0d23bbfd62aff8fba5a9b18dfcadd9.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== Análisis bivariado: Diagnosis vs Thyroid_Cancer_Risk =====
+
+Frecuencias absolutas:
+ Thyroid_Cancer_Risk   High    Low  Medium
+Diagnosis                                
+Benign                9564  92153   61479
+Malignant            22339  16235   10921
+
+Frecuencias relativas (%):
+ Thyroid_Cancer_Risk  High   Low  Medium
+Diagnosis                              
+Benign               0.06  0.56    0.38
+Malignant            0.45  0.33    0.22
+</pre></div>
+</div>
+<img alt="_images/be39dd2f0a66e043bc8c0020926b0783e71ba8360ca96879d249d196844bbc2d.png" src="_images/be39dd2f0a66e043bc8c0020926b0783e71ba8360ca96879d249d196844bbc2d.png" />
+<img alt="_images/c16a1db81d34437f832433b44ebe255d8f007800f148221439781d83003e807f.png" src="_images/c16a1db81d34437f832433b44ebe255d8f007800f148221439781d83003e807f.png" />
+</div>
+</div>
+</section>
+<section id="analisis-de-correlacion">
+<h2>Analisis de correlacion<a class="headerlink" href="#analisis-de-correlacion" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">corr</span><span class="o">=</span><span class="n">df</span><span class="p">[</span><span class="n">numericas</span><span class="p">]</span><span class="o">.</span><span class="n">corr</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span><span class="n">corr</span><span class="p">,</span> <span class="n">annot</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;coolwarm&#39;</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s2">&quot;.2f&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;Matriz de Correlación&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/9d1cf8be27183d42b33b8f76d138424ea8968262a492712e65cbf711a8de5247.png" src="_images/9d1cf8be27183d42b33b8f76d138424ea8968262a492712e65cbf711a8de5247.png" />
+</div>
+</div>
+<p>Podemos observar que no hay correlaciones fuertes entre las variables numericas</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">corr_cat</span> <span class="o">=</span> <span class="n">categorical_corr_matrix</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="mi">4</span><span class="p">))</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span><span class="n">corr_cat</span><span class="p">,</span> <span class="n">annot</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;Blues&quot;</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Matriz de correlación categórica (Cramér&#39;s V)&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/60efb89a86a2a3183a438afe78dafc7439552422b598828e95d37f8dc1269c31.png" src="_images/60efb89a86a2a3183a438afe78dafc7439552422b598828e95d37f8dc1269c31.png" />
+</div>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="introduccion_a_las_variables.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Introduccion a los datos</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="split_procesamiento.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Split de los datos</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#importacion-de-librerias">Importacion de librerias</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cargado-de-datos-desde-la-red">Cargado de datos desde la red</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#funciones-usadas">Funciones usadas</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-general-del-dataset">Analisis general del dataset</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-univariado">Analisis univariado</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-bivariado">Analisis Bivariado</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-de-correlacion">Analisis de correlacion</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Miguel Jaimes, Mateo Molinares, Mateo Gomez
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
