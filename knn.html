@@ -60,7 +60,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'knn';</script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Ridge" href="ridge.html" />
+    <link rel="next" title="Bayes" href="bayes.html" />
     <link rel="prev" title="Logistic Model" href="logistic.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -186,11 +186,10 @@
 
 <li class="toctree-l1"><a class="reference internal" href="logistic.html">Logistic Model</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">KNN</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ridge.html">Ridge</a></li>
-<li class="toctree-l1"><a class="reference internal" href="lasso.html">Lasso</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bayes.html">Bayes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="randomforest.html">Random Forest</a></li>
 <li class="toctree-l1"><a class="reference internal" href="XGBoost.html">XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="svm.html">SVM</a></li>
 </ul>
 
     </div>
@@ -389,16 +388,14 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#importaciones">Importaciones</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cargado-de-datos">Cargado de datos</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#funciones-usadas">Funciones usadas</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modelo-knn">Modelo KNN</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gridsearch">Gridsearch</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#revision-de-metricas">revision de metricas</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#balance-de-modelo">Balance de modelo</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modelo-knn-benchmark">Modelo KNN benchmark</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#balanceo">Balanceo</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#smote">SMOTE</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#adasyn">ADASYN</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#optimizaciones-computacionales-para-el-tiempo">Optimizaciones computacionales para el tiempo</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tabla-comparativa">Tabla comparativa</a></li>
 </ul>
             </nav>
         </div>
@@ -486,7 +483,15 @@ document.write(`
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>((170152, 14), (42539, 14), (170152, 1), (42539, 1))
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>((170152, 15), (42539, 15), (170152, 1), (42539, 1))
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">y_train</span> <span class="o">=</span> <span class="n">y_train</span><span class="o">.</span><span class="n">squeeze</span><span class="p">()</span>
+<span class="n">y_test</span> <span class="o">=</span> <span class="n">y_test</span><span class="o">.</span><span class="n">squeeze</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -502,40 +507,11 @@ document.write(`
 </div>
 </div>
 </section>
-<section id="modelo-knn">
-<h2>Modelo KNN<a class="headerlink" href="#modelo-knn" title="Link to this heading">#</a></h2>
+<section id="modelo-knn-benchmark">
+<h2>Modelo KNN benchmark<a class="headerlink" href="#modelo-knn-benchmark" title="Link to this heading">#</a></h2>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pipe_KNN</span> <span class="o">=</span> <span class="n">crear_pipeline</span><span class="p">(</span><span class="n">KNeighborsClassifier</span><span class="p">(),</span> <span class="n">tipo</span><span class="o">=</span><span class="s2">&quot;normal&quot;</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-<section id="gridsearch">
-<h3>Gridsearch<a class="headerlink" href="#gridsearch" title="Link to this heading">#</a></h3>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cv</span> <span class="o">=</span> <span class="n">StratifiedKFold</span><span class="p">(</span><span class="n">n_splits</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">scoring</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">&#39;recall_macro&#39;</span><span class="p">:</span> <span class="s1">&#39;recall_macro&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;f1_macro&#39;</span><span class="p">:</span> <span class="s1">&#39;f1_macro&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;roc_auc_ovr&#39;</span><span class="p">:</span> <span class="s1">&#39;roc_auc_ovr&#39;</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-</div>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">param_knn</span><span class="o">=</span><span class="p">{</span>
-    <span class="s1">&#39;model__n_neighbors&#39;</span><span class="p">:</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">21</span><span class="p">)</span>
-<span class="p">}</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pipe_KNN</span> <span class="o">=</span> <span class="n">crear_pipeline</span><span class="p">(</span><span class="n">KNeighborsClassifier</span><span class="p">(</span><span class="n">n_neighbors</span><span class="o">=</span><span class="mi">5</span><span class="p">),</span> <span class="n">tipo</span><span class="o">=</span><span class="s2">&quot;normal&quot;</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -543,82 +519,78 @@ document.write(`
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
-<span class="n">grid_knn</span> <span class="o">=</span> <span class="n">gridsearch_pipeline</span><span class="p">(</span><span class="n">pipe_KNN</span><span class="p">,</span> <span class="n">param_knn</span><span class="p">,</span> <span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span><span class="n">cv</span><span class="o">=</span><span class="n">cv</span><span class="p">,</span> <span class="n">scoring</span><span class="o">=</span><span class="n">scoring</span><span class="p">)</span>
+<span class="n">model_pipe</span><span class="o">=</span><span class="n">pipe_KNN</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span><span class="n">y_train</span><span class="p">)</span>
 <span class="n">end</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;KNN GridSearch - Mejor score:&quot;</span><span class="p">,</span> <span class="n">grid_knn</span><span class="o">.</span><span class="n">best_score_</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;KNN GridSearch - Params:&quot;</span><span class="p">,</span> <span class="n">grid_knn</span><span class="o">.</span><span class="n">best_params_</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Tiempo de ejecución: </span><span class="si">{</span><span class="p">(</span><span class="n">end</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="p">)</span><span class="o">/</span><span class="mi">60</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> minutos&quot;</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>KNN GridSearch - Mejor score: 0.6357441240158205
-KNN GridSearch - Params: {&#39;model__n_neighbors&#39;: 8}
-Tiempo de ejecución: 21.79 minutos
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tiempo de ejecución: 0.02 minutos
 </pre></div>
 </div>
 </div>
 </div>
-</section>
-<section id="revision-de-metricas">
-<h3>revision de metricas<a class="headerlink" href="#revision-de-metricas" title="Link to this heading">#</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">evaluar_modelo</span><span class="p">(</span><span class="n">grid_knn</span><span class="o">.</span><span class="n">best_estimator_</span><span class="p">,</span><span class="n">X_test</span><span class="p">,</span><span class="n">y_test</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">evaluar_modelo</span><span class="p">(</span><span class="n">model_pipe</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/ce9ff9fce841165bb7d050272ee9a7a5e32410b52c53c81733a12219620eb53c.png" src="_images/ce9ff9fce841165bb7d050272ee9a7a5e32410b52c53c81733a12219620eb53c.png" />
+<img alt="_images/0ddc3288601d5d79176c022ed23eb3ec687f6e249a08ee53d4b43e3d3ba363a6.png" src="_images/0ddc3288601d5d79176c022ed23eb3ec687f6e249a08ee53d4b43e3d3ba363a6.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Classification Report:
 
               precision    recall  f1-score   support
 
-         Low       0.59      0.80      0.68     21678
-      Medium       0.39      0.19      0.26     14480
-        High       0.97      0.92      0.94      6381
+         Low       0.59      0.68      0.63     21678
+      Medium       0.40      0.31      0.35     14480
+        High       0.92      0.91      0.91      6381
 
-    accuracy                           0.61     42539
-   macro avg       0.65      0.64      0.63     42539
-weighted avg       0.58      0.61      0.58     42539
+    accuracy                           0.59     42539
+   macro avg       0.63      0.63      0.63     42539
+weighted avg       0.57      0.59      0.58     42539
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;Accuracy&#39;: 0.6126613225510708,
- &#39;Precision&#39;: 0.6519865396343004,
- &#39;Recall&#39;: 0.6378692039335074,
- &#39;F1-score&#39;: 0.6275838573576463,
- &#39;ROC-AUC&#39;: None}
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;Accuracy&#39;: 0.587578457415548,
+ &#39;Precision (macro)&#39;: 0.6342004429053901,
+ &#39;Recall (macro)&#39;: 0.6311713971356576,
+ &#39;F1-score (macro)&#39;: 0.6295433651511665,
+ &#39;ROC-AUC&#39;: 0.7329510669357067}
 </pre></div>
 </div>
 </div>
 </div>
+<p>Podemos observar que en general el modelo tiene scores bastante aceptables para Low y High pero medium se queda un poco relegado en la mayoria de scores, High tiene muy buenos scores y la mayoria de veces se predice de buena manera</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plot_roc_multiclass</span><span class="p">(</span><span class="n">grid_knn</span><span class="o">.</span><span class="n">best_estimator_</span><span class="p">,</span><span class="n">X_test</span><span class="p">,</span><span class="n">y_test</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plot_roc_multiclass</span><span class="p">(</span><span class="n">model_pipe</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/95f158af6aa3b6ce5359dcd95fa57cf1e8edf18cc907686a2d18ae1420f5dcb2.png" src="_images/95f158af6aa3b6ce5359dcd95fa57cf1e8edf18cc907686a2d18ae1420f5dcb2.png" />
+<img alt="_images/fe3f7e01e4355459d0cb43d10a2c97c18c910cf9bf8bffb06093f203383f1fad.png" src="_images/fe3f7e01e4355459d0cb43d10a2c97c18c910cf9bf8bffb06093f203383f1fad.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== AUC por clase =====
+High: 0.9867
+Low: 0.6296
+Medium: 0.5826
+AUC macro promedio: 0.7330
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>({0: 0.9866745554794387, 1: 0.6296107731014585, 2: 0.5825678722262226},
+ 0.7329510669357066)
+</pre></div>
 </div>
 </div>
-<p>Podemos observar que si no se balancea el KNN es mejor en cuanto a logisitic al detectar la clase medium, sin embargo los scores de Medium siguen siendo considerados bastante bajos a comparacion de las otras 2 clases. En medidas generales el modelo de KNN funciona de mejor manera si lo comparamos con el de Logistic</p>
+</div>
 </section>
-</section>
-<section id="balance-de-modelo">
-<h2>Balance de modelo<a class="headerlink" href="#balance-de-modelo" title="Link to this heading">#</a></h2>
-<p>Como se pudo observar en la seccion anterior en la mayoria de modelos, la clase Medium casi nunca se predice, esto se debe principalmente a problemas severos de desbalanceo en nuestro dataset por lo que se implemento balanceo a traves de class_weight balanced en los modelos que tienen esa especialidad y en los que no se aplico SMOTE para poder balancear a el dataset y haya una mejoria en los resultados de los modelos, lo mismo con ADASYN. Se realizo el balanceo principalmente en la clase Medium y High balanceandolos hasta cierto porcentaje para de esta manera reducir el overfitting en algunos de los modelos</p>
+<section id="balanceo">
+<h2>Balanceo<a class="headerlink" href="#balanceo" title="Link to this heading">#</a></h2>
 <section id="smote">
 <h3>SMOTE<a class="headerlink" href="#smote" title="Link to this heading">#</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pipe_KNN_bal</span> <span class="o">=</span> <span class="n">crear_pipeline</span><span class="p">(</span><span class="n">KNeighborsClassifier</span><span class="p">(),</span> <span class="n">tipo</span><span class="o">=</span><span class="s2">&quot;balanceo_smote&quot;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pipe_KNN_bal</span> <span class="o">=</span> <span class="n">crear_pipeline</span><span class="p">(</span><span class="n">KNeighborsClassifier</span><span class="p">(</span><span class="n">n_neighbors</span><span class="o">=</span><span class="mi">5</span><span class="p">),</span> <span class="n">tipo</span><span class="o">=</span><span class="s2">&quot;balanceo_smote&quot;</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -626,66 +598,67 @@ weighted avg       0.58      0.61      0.58     42539
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
-<span class="n">grid_knn_bal</span> <span class="o">=</span> <span class="n">gridsearch_pipeline</span><span class="p">(</span><span class="n">pipe_KNN_bal</span><span class="p">,</span> <span class="n">param_knn</span><span class="p">,</span> <span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span><span class="n">cv</span><span class="o">=</span><span class="n">cv</span><span class="p">,</span> <span class="n">scoring</span><span class="o">=</span><span class="n">scoring</span><span class="p">)</span>
+<span class="n">model_pipe_bal</span><span class="o">=</span><span class="n">pipe_KNN_bal</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span><span class="n">y_train</span><span class="p">)</span>
 <span class="n">end</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Tiempo de ejecución: </span><span class="si">{</span><span class="p">(</span><span class="n">end</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="p">)</span><span class="o">/</span><span class="mi">60</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> minutos&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tiempo de ejecución: 0.22 minutos
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;KNN GridSearch balanceado SMOTE - Mejor score:&quot;</span><span class="p">,</span> <span class="n">grid_knn_bal</span><span class="o">.</span><span class="n">best_score_</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;KNN GridSearch balanceado SMOTE - Params:&quot;</span><span class="p">,</span> <span class="n">grid_knn_bal</span><span class="o">.</span><span class="n">best_params_</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Tiempo: </span><span class="si">{</span><span class="p">(</span><span class="n">end</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="p">)</span><span class="o">/</span><span class="mi">60</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> minutos</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">evaluar_modelo</span><span class="p">(</span><span class="n">model_pipe_bal</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>KNN GridSearch balanceado SMOTE - Mejor score: 0.645443260494855
-KNN GridSearch balanceado SMOTE - Params: {&#39;model__n_neighbors&#39;: 20}
-Tiempo: 35.76 minutos
-</pre></div>
-</div>
-</div>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">evaluar_modelo</span><span class="p">(</span><span class="n">grid_knn_bal</span><span class="o">.</span><span class="n">best_estimator_</span><span class="p">,</span><span class="n">X_test</span><span class="p">,</span><span class="n">y_test</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<img alt="_images/946bab944d794bffa54e78bdf21e35aae7733400085cd5260af668fa110999b5.png" src="_images/946bab944d794bffa54e78bdf21e35aae7733400085cd5260af668fa110999b5.png" />
+<img alt="_images/daf4f856498b10187b6a92e18841489b3bf849912d4f2eb436f8dc3624b0af33.png" src="_images/daf4f856498b10187b6a92e18841489b3bf849912d4f2eb436f8dc3624b0af33.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Classification Report:
 
               precision    recall  f1-score   support
 
-         Low       0.60      0.52      0.56     21678
+         Low       0.60      0.49      0.54     21678
       Medium       0.40      0.46      0.43     14480
-        High       0.85      0.98      0.91      6381
+        High       0.77      0.96      0.85      6381
 
-    accuracy                           0.57     42539
-   macro avg       0.62      0.65      0.63     42539
-weighted avg       0.57      0.57      0.57     42539
+    accuracy                           0.55     42539
+   macro avg       0.59      0.64      0.61     42539
+weighted avg       0.56      0.55      0.55     42539
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;Accuracy&#39;: 0.5664684172171419,
- &#39;Precision&#39;: 0.6172602034664797,
- &#39;Recall&#39;: 0.6521922109628658,
- &#39;F1-score&#39;: 0.6314445265743039,
- &#39;ROC-AUC&#39;: None}
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;Accuracy&#39;: 0.5513528761842075,
+ &#39;Precision (macro)&#39;: 0.5894948183543258,
+ &#39;Recall (macro)&#39;: 0.6370519627389902,
+ &#39;F1-score (macro)&#39;: 0.6074070741332784,
+ &#39;ROC-AUC&#39;: 0.7361151410683582}
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plot_roc_multiclass</span><span class="p">(</span><span class="n">grid_knn_bal</span><span class="o">.</span><span class="n">best_estimator_</span><span class="p">,</span><span class="n">X_test</span><span class="p">,</span><span class="n">y_test</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plot_roc_multiclass</span><span class="p">(</span><span class="n">model_pipe_bal</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/8e20eff2ca052a9afb4e399337565f83b7fcec6462b29043b99708df0ad581c4.png" src="_images/8e20eff2ca052a9afb4e399337565f83b7fcec6462b29043b99708df0ad581c4.png" />
+<img alt="_images/60a1705a88e69028e50d2d2f551dc151937a567efb96af543c64ebe9d887f687.png" src="_images/60a1705a88e69028e50d2d2f551dc151937a567efb96af543c64ebe9d887f687.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== AUC por clase =====
+High: 0.9858
+Low: 0.6295
+Medium: 0.5930
+AUC macro promedio: 0.7361
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>({0: 0.9858208023763507, 1: 0.6295484379473093, 2: 0.5929761828814146},
+ 0.7361151410683582)
+</pre></div>
+</div>
 </div>
 </div>
 </section>
@@ -701,69 +674,197 @@ weighted avg       0.57      0.57      0.57     42539
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
-<span class="n">grid_knn_ads</span> <span class="o">=</span> <span class="n">gridsearch_pipeline</span><span class="p">(</span><span class="n">pipe_KNN_ads</span><span class="p">,</span> <span class="n">param_knn</span><span class="p">,</span> <span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span><span class="n">cv</span><span class="o">=</span><span class="n">cv</span><span class="p">,</span> <span class="n">scoring</span><span class="o">=</span><span class="n">scoring</span><span class="p">)</span>
+<span class="n">model_pipe_ads</span> <span class="o">=</span> <span class="n">pipe_KNN_ads</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span><span class="n">y_train</span><span class="p">)</span>
 <span class="n">end</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Tiempo de ejecución: </span><span class="si">{</span><span class="p">(</span><span class="n">end</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="p">)</span><span class="o">/</span><span class="mi">60</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> minutos&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tiempo de ejecución: 0.94 minutos
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;KNN GridSearch balanceado ADASYN - Mejor score:&quot;</span><span class="p">,</span> <span class="n">grid_knn_ads</span><span class="o">.</span><span class="n">best_score_</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;KNN GridSearch balanceado ADASYN - Params:&quot;</span><span class="p">,</span> <span class="n">grid_knn_ads</span><span class="o">.</span><span class="n">best_params_</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Tiempo: </span><span class="si">{</span><span class="p">(</span><span class="n">end</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="p">)</span><span class="o">/</span><span class="mi">60</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> minutos</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">evaluar_modelo</span><span class="p">(</span><span class="n">model_pipe_ads</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>KNN GridSearch balanceado ADASYN - Mejor score: 0.6457729212275479
-KNN GridSearch balanceado ADASYN - Params: {&#39;model__n_neighbors&#39;: 19}
-Tiempo: 69.84 minutos
-</pre></div>
-</div>
-</div>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">evaluar_modelo</span><span class="p">(</span><span class="n">grid_knn_ads</span><span class="o">.</span><span class="n">best_estimator_</span><span class="p">,</span><span class="n">X_test</span><span class="p">,</span><span class="n">y_test</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<img alt="_images/8e1127078731fac655e022a593125f76eec0fcc8f2febc1bdc2536c324fb1e67.png" src="_images/8e1127078731fac655e022a593125f76eec0fcc8f2febc1bdc2536c324fb1e67.png" />
+<img alt="_images/faedd0c21f95a9f28ea831b9c524f792a826e398698e4fcbd5f6a384bacfaee4.png" src="_images/faedd0c21f95a9f28ea831b9c524f792a826e398698e4fcbd5f6a384bacfaee4.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Classification Report:
 
               precision    recall  f1-score   support
 
-         Low       0.60      0.54      0.57     21678
-      Medium       0.40      0.42      0.41     14480
-        High       0.81      1.00      0.90      6381
+         Low       0.60      0.52      0.55     21678
+      Medium       0.40      0.43      0.42     14480
+        High       0.76      0.97      0.85      6381
 
-    accuracy                           0.57     42539
-   macro avg       0.61      0.65      0.63     42539
-weighted avg       0.57      0.57      0.57     42539
+    accuracy                           0.56     42539
+   macro avg       0.59      0.64      0.61     42539
+weighted avg       0.56      0.56      0.55     42539
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;Accuracy&#39;: 0.5710289381508733,
- &#39;Precision&#39;: 0.6070958194335233,
- &#39;Recall&#39;: 0.654732138627537,
- &#39;F1-score&#39;: 0.627229694091815,
- &#39;ROC-AUC&#39;: None}
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;Accuracy&#39;: 0.5564070617550954,
+ &#39;Precision (macro)&#39;: 0.5862596746449912,
+ &#39;Recall (macro)&#39;: 0.6401872579336412,
+ &#39;F1-score (macro)&#39;: 0.607739638520778,
+ &#39;ROC-AUC&#39;: 0.7394167720547428}
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plot_roc_multiclass</span><span class="p">(</span><span class="n">grid_knn_ads</span><span class="o">.</span><span class="n">best_estimator_</span><span class="p">,</span><span class="n">X_test</span><span class="p">,</span><span class="n">y_test</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plot_roc_multiclass</span><span class="p">(</span><span class="n">model_pipe_ads</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/ba90e8ca3184161cf41137dca15c1ad7a6ae7df162763fb76163d9b7fe05caf6.png" src="_images/ba90e8ca3184161cf41137dca15c1ad7a6ae7df162763fb76163d9b7fe05caf6.png" />
+<img alt="_images/118ca59ecdaf11dcf0419fb1d6f7d14688e533d9b4f6cb509d0ea442e931b209.png" src="_images/118ca59ecdaf11dcf0419fb1d6f7d14688e533d9b4f6cb509d0ea442e931b209.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== AUC por clase =====
+High: 0.9885
+Low: 0.6358
+Medium: 0.5939
+AUC macro promedio: 0.7394
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>({0: 0.9884794550244791, 1: 0.6358322060288437, 2: 0.5939386551109058},
+ 0.7394167720547429)
+</pre></div>
+</div>
 </div>
 </div>
 </section>
+</section>
+<section id="optimizaciones-computacionales-para-el-tiempo">
+<h2>Optimizaciones computacionales para el tiempo<a class="headerlink" href="#optimizaciones-computacionales-para-el-tiempo" title="Link to this heading">#</a></h2>
+<p>se realizo la optimizacion mediante kd, debido a tener un numero mediano de dimensiones en el train, el cual no es tan grande</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pipe_KNN_kd</span><span class="o">=</span><span class="n">crear_pipeline</span><span class="p">(</span><span class="n">KNeighborsClassifier</span><span class="p">(</span><span class="n">n_neighbors</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span><span class="n">algorithm</span><span class="o">=</span><span class="s1">&#39;kd_tree&#39;</span><span class="p">),</span><span class="s1">&#39;balanceo_smote&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+<span class="n">model_pipe_kd</span><span class="o">=</span><span class="n">pipe_KNN_kd</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span><span class="n">y_train</span><span class="p">)</span>
+<span class="n">end</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Tiempo de ejecución: </span><span class="si">{</span><span class="p">(</span><span class="n">end</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="p">)</span><span class="o">/</span><span class="mi">60</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> minutos&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tiempo de ejecución: 0.14 minutos
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">evaluar_modelo</span><span class="p">(</span><span class="n">model_pipe_kd</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/ff5e23c9af85dab2a7e062046f3100344dbf5e296b02594f32693047867e4227.png" src="_images/ff5e23c9af85dab2a7e062046f3100344dbf5e296b02594f32693047867e4227.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Classification Report:
+
+              precision    recall  f1-score   support
+
+         Low       0.60      0.49      0.54     21678
+      Medium       0.40      0.46      0.43     14480
+        High       0.77      0.96      0.85      6381
+
+    accuracy                           0.55     42539
+   macro avg       0.59      0.64      0.61     42539
+weighted avg       0.56      0.55      0.55     42539
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;Accuracy&#39;: 0.5513528761842075,
+ &#39;Precision (macro)&#39;: 0.5894948183543258,
+ &#39;Recall (macro)&#39;: 0.6370519627389902,
+ &#39;F1-score (macro)&#39;: 0.6074070741332784,
+ &#39;ROC-AUC&#39;: 0.7361151410683582}
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plot_roc_multiclass</span><span class="p">(</span><span class="n">model_pipe_kd</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/a5d629f6df7f866a5fd8ea48068931a819ec77665df74e7f2108205ea65d2566.png" src="_images/a5d629f6df7f866a5fd8ea48068931a819ec77665df74e7f2108205ea65d2566.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== AUC por clase =====
+High: 0.9858
+Low: 0.6295
+Medium: 0.5930
+AUC macro promedio: 0.7361
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>({0: 0.9858208023763507, 1: 0.6295484379473093, 2: 0.5929761828814146},
+ 0.7361151410683582)
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="tabla-comparativa">
+<h2>Tabla comparativa<a class="headerlink" href="#tabla-comparativa" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>KNN</p></th>
+<th class="head"><p>Accuracy</p></th>
+<th class="head"><p>Precision_macro</p></th>
+<th class="head"><p>Recall_macro</p></th>
+<th class="head"><p>F1-macro</p></th>
+<th class="head"><p>AUC</p></th>
+<th class="head"><p>Tiempo en minutos</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Benchmark</p></td>
+<td><p>0.59</p></td>
+<td><p>0.63</p></td>
+<td><p>0.63</p></td>
+<td><p>0.63</p></td>
+<td><p>0.73</p></td>
+<td><p>0.02</p></td>
+</tr>
+<tr class="row-odd"><td><p>SMOTE</p></td>
+<td><p>0.55</p></td>
+<td><p>0.59</p></td>
+<td><p>0.64</p></td>
+<td><p>0.61</p></td>
+<td><p>0.74</p></td>
+<td><p>0.22</p></td>
+</tr>
+<tr class="row-even"><td><p>ADASYN</p></td>
+<td><p>0.56</p></td>
+<td><p>0.59</p></td>
+<td><p>0.64</p></td>
+<td><p>0.61</p></td>
+<td><p>0.74</p></td>
+<td><p>0.94</p></td>
+</tr>
+<tr class="row-odd"><td><p>Optimizado(kdtree)</p></td>
+<td><p>0.55</p></td>
+<td><p>0.59</p></td>
+<td><p>0.64</p></td>
+<td><p>0.61</p></td>
+<td><p>0.74</p></td>
+<td><p>0.33</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
 </section>
 
@@ -807,11 +908,11 @@ weighted avg       0.57      0.57      0.57     42539
       </div>
     </a>
     <a class="right-next"
-       href="ridge.html"
+       href="bayes.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Ridge</p>
+        <p class="prev-next-title">Bayes</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -834,16 +935,14 @@ weighted avg       0.57      0.57      0.57     42539
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#importaciones">Importaciones</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cargado-de-datos">Cargado de datos</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#funciones-usadas">Funciones usadas</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modelo-knn">Modelo KNN</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gridsearch">Gridsearch</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#revision-de-metricas">revision de metricas</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#balance-de-modelo">Balance de modelo</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modelo-knn-benchmark">Modelo KNN benchmark</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#balanceo">Balanceo</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#smote">SMOTE</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#adasyn">ADASYN</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#optimizaciones-computacionales-para-el-tiempo">Optimizaciones computacionales para el tiempo</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tabla-comparativa">Tabla comparativa</a></li>
 </ul>
   </nav></div>
 

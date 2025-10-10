@@ -186,11 +186,10 @@
 
 <li class="toctree-l1"><a class="reference internal" href="logistic.html">Logistic Model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="knn.html">KNN</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ridge.html">Ridge</a></li>
-<li class="toctree-l1"><a class="reference internal" href="lasso.html">Lasso</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bayes.html">Bayes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="randomforest.html">Random Forest</a></li>
 <li class="toctree-l1"><a class="reference internal" href="XGBoost.html">XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="svm.html">SVM</a></li>
 </ul>
 
     </div>
@@ -597,7 +596,7 @@ document.write(`
 <h1>Split de los datos<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">X</span><span class="o">=</span><span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;Thyroid_Cancer_Risk&#39;</span><span class="p">,</span><span class="s1">&#39;Diagnosis&#39;</span><span class="p">,</span><span class="s1">&#39;Patient_ID&#39;</span><span class="p">])</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">X</span><span class="o">=</span><span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;Thyroid_Cancer_Risk&#39;</span><span class="p">,</span><span class="s1">&#39;Patient_ID&#39;</span><span class="p">])</span>
 <span class="n">Y</span><span class="o">=</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;Thyroid_Cancer_Risk&#39;</span><span class="p">]</span>
 </pre></div>
 </div>
@@ -629,7 +628,7 @@ document.write(`
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mat_corr</span><span class="o">=</span><span class="n">X_train_procesado</span><span class="o">.</span><span class="n">corr</span><span class="p">()</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
 <span class="n">sns</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span><span class="n">mat_corr</span><span class="p">,</span> <span class="n">annot</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;coolwarm&#39;</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s2">&quot;.2f&quot;</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;Matriz de Correlación&#39;</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
@@ -637,7 +636,7 @@ document.write(`
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/5f69bb8527c2259c02a7582d8cc58f749568729eef0a1ad88fc5c151a2aaffc1.png" src="_images/5f69bb8527c2259c02a7582d8cc58f749568729eef0a1ad88fc5c151a2aaffc1.png" />
+<img alt="_images/aceba09c8ff8e272b8d0b9b77a047734326dde34b26572acac0aa321704015fe.png" src="_images/aceba09c8ff8e272b8d0b9b77a047734326dde34b26572acac0aa321704015fe.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -653,31 +652,32 @@ document.write(`
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                          feature       VIF
-16       cat__Ethnicity_Caucasian  2.047728
-15           cat__Ethnicity_Asian  1.876673
-8              cat__Country_India  1.791717
-5                cat__Gender_Male  1.599525
-6              cat__Country_China  1.591680
-10           cat__Country_Nigeria  1.588638
-17        cat__Ethnicity_Hispanic  1.528972
-19        cat__Family_History_Yes  1.391897
-11            cat__Country_Russia  1.391823
-23               cat__Obesity_Yes  1.391627
-18  cat__Ethnicity_Middle Eastern  1.347987
-9              cat__Country_Japan  1.311942
-21     cat__Iodine_Deficiency_Yes  1.304508
-12       cat__Country_South Korea  1.277366
-24              cat__Diabetes_Yes  1.231793
-22               cat__Smoking_Yes  1.228893
-13                cat__Country_UK  1.200212
-14               cat__Country_USA  1.195319
-7            cat__Country_Germany  1.192443
-20    cat__Radiation_Exposure_Yes  1.162637
+16       cat__Ethnicity_Caucasian  2.049344
+15           cat__Ethnicity_Asian  1.900163
+8              cat__Country_India  1.845439
+5                cat__Gender_Male  1.600013
+6              cat__Country_China  1.599202
+10           cat__Country_Nigeria  1.596607
+17        cat__Ethnicity_Hispanic  1.529831
+19        cat__Family_History_Yes  1.429798
+11            cat__Country_Russia  1.397129
+25       cat__Diagnosis_Malignant  1.395989
+23               cat__Obesity_Yes  1.391919
+18  cat__Ethnicity_Middle Eastern  1.348411
+21     cat__Iodine_Deficiency_Yes  1.322381
+9              cat__Country_Japan  1.315885
+12       cat__Country_South Korea  1.280807
+24              cat__Diabetes_Yes  1.231910
+22               cat__Smoking_Yes  1.229027
+13                cat__Country_UK  1.202751
+14               cat__Country_USA  1.197535
+7            cat__Country_Germany  1.195027
+20    cat__Radiation_Exposure_Yes  1.174618
+4                num__Nodule_Size  1.000150
 3                   num__T4_Level  1.000147
-4                num__Nodule_Size  1.000136
-2                   num__T3_Level  1.000134
-0                        num__Age  1.000128
-1                  num__TSH_Level  1.000065
+2                   num__T3_Level  1.000135
+0                        num__Age  1.000132
+1                  num__TSH_Level  1.000079
 </pre></div>
 </div>
 </div>

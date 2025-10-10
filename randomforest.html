@@ -186,11 +186,10 @@
 
 <li class="toctree-l1"><a class="reference internal" href="logistic.html">Logistic Model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="knn.html">KNN</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ridge.html">Ridge</a></li>
-<li class="toctree-l1"><a class="reference internal" href="lasso.html">Lasso</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bayes.html">Bayes</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Random Forest</a></li>
 <li class="toctree-l1"><a class="reference internal" href="XGBoost.html">XGBoost</a></li>
+<li class="toctree-l1"><a class="reference internal" href="svm.html">SVM</a></li>
 </ul>
 
     </div>
@@ -389,16 +388,14 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#importaciones">Importaciones</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cargado-de-datos">Cargado de datos</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#funciones-usadas">Funciones usadas</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modelo-randomforest">Modelo randomforest</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluacion-de-metricas">Evaluacion de metricas</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#balanceo-de-modelo">Balanceo de modelo</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modelo-randomforest">Modelo randomforest</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#balance-de-modelos">Balance de modelos</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#smote">SMOTE</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#adasyn">ADASYN</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#class-weight-balanced">Class weight balanced</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tabla-comparativa">Tabla comparativa</a></li>
 </ul>
             </nav>
         </div>
@@ -486,7 +483,15 @@ document.write(`
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>((170152, 14), (42539, 14), (170152, 1), (42539, 1))
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>((170152, 15), (42539, 15), (170152, 1), (42539, 1))
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">y_train</span> <span class="o">=</span> <span class="n">y_train</span><span class="o">.</span><span class="n">squeeze</span><span class="p">()</span>
+<span class="n">y_test</span> <span class="o">=</span> <span class="n">y_test</span><span class="o">.</span><span class="n">squeeze</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -513,104 +518,72 @@ document.write(`
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cv</span> <span class="o">=</span> <span class="n">StratifiedKFold</span><span class="p">(</span><span class="n">n_splits</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">scoring</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">&#39;recall_macro&#39;</span><span class="p">:</span> <span class="s1">&#39;recall_macro&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;f1_macro&#39;</span><span class="p">:</span> <span class="s1">&#39;f1_macro&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;roc_auc_ovr&#39;</span><span class="p">:</span> <span class="s1">&#39;roc_auc_ovr&#39;</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-</div>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">param_rf</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;model__n_estimators&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span><span class="mi">50</span><span class="p">,</span><span class="mi">100</span><span class="p">],</span>
-    <span class="s2">&quot;model__max_depth&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span><span class="mi">10</span><span class="p">,</span><span class="mi">15</span><span class="p">]</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-</div>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
-<span class="n">grid_RF</span> <span class="o">=</span> <span class="n">gridsearch_pipeline</span><span class="p">(</span><span class="n">pipe_RF</span><span class="p">,</span> <span class="n">param_rf</span><span class="p">,</span> <span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="n">cv</span><span class="p">,</span> <span class="n">scoring</span><span class="o">=</span><span class="n">scoring</span><span class="p">)</span>
+<span class="n">model_pipe</span> <span class="o">=</span> <span class="n">pipe_RF</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span><span class="n">y_train</span><span class="p">)</span>
 <span class="n">end</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Tiempo de ejecución: </span><span class="si">{</span><span class="p">(</span><span class="n">end</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="p">)</span><span class="o">/</span><span class="mi">60</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> minutos&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tiempo de ejecución: 0.85 minutos
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Best RandomForest CV score:&quot;</span><span class="p">,</span> <span class="n">grid_RF</span><span class="o">.</span><span class="n">best_score_</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;RandomForest Mejores parametros:&quot;</span><span class="p">,</span> <span class="n">grid_RF</span><span class="o">.</span><span class="n">best_params_</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Tiempo: </span><span class="si">{</span><span class="p">(</span><span class="n">end</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="p">)</span><span class="o">/</span><span class="mi">60</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> minutos</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">evaluar_modelo</span><span class="p">(</span><span class="n">model_pipe</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Best RandomForest CV score: 0.6667662060940129
-RandomForest Mejores parametros: {&#39;model__max_depth&#39;: 15, &#39;model__n_estimators&#39;: 10}
-Tiempo: 11.25 minutos
-</pre></div>
-</div>
-</div>
-</div>
-<section id="evaluacion-de-metricas">
-<h3>Evaluacion de metricas<a class="headerlink" href="#evaluacion-de-metricas" title="Link to this heading">#</a></h3>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">evaluar_modelo</span><span class="p">(</span><span class="n">grid_RF</span><span class="o">.</span><span class="n">best_estimator_</span><span class="p">,</span><span class="n">X_test</span><span class="p">,</span><span class="n">y_test</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<img alt="_images/2ca5584a3a47f8f36e03ed6179d2c912ece3feb22f3fecb337d2e2336960a250.png" src="_images/2ca5584a3a47f8f36e03ed6179d2c912ece3feb22f3fecb337d2e2336960a250.png" />
+<img alt="_images/eb92baf3a404c777a54fe3732185a09ff75f602658808b547b1ed15535dc98ac.png" src="_images/eb92baf3a404c777a54fe3732185a09ff75f602658808b547b1ed15535dc98ac.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Classification Report:
 
               precision    recall  f1-score   support
 
-         Low       0.60      0.94      0.73     21678
-      Medium       0.40      0.06      0.10     14480
+         Low       0.60      0.89      0.71     21678
+      Medium       0.39      0.11      0.17     14480
         High       1.00      1.00      1.00      6381
 
-    accuracy                           0.65     42539
-   macro avg       0.67      0.67      0.61     42539
-weighted avg       0.59      0.65      0.56     42539
+    accuracy                           0.64     42539
+   macro avg       0.66      0.67      0.63     42539
+weighted avg       0.59      0.64      0.57     42539
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;Accuracy&#39;: 0.6495921389783493,
- &#39;Precision&#39;: 0.6654542085389185,
- &#39;Recall&#39;: 0.6663917127411637,
- &#39;F1-score&#39;: 0.610622746354979,
- &#39;ROC-AUC&#39;: None}
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;Accuracy&#39;: 0.6392957051176568,
+ &#39;Precision (macro)&#39;: 0.6641460349372256,
+ &#39;Recall (macro)&#39;: 0.6656188488401392,
+ &#39;F1-score (macro)&#39;: 0.6290960663696258,
+ &#39;ROC-AUC&#39;: 0.753325392425478}
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plot_roc_multiclass</span><span class="p">(</span><span class="n">grid_RF</span><span class="o">.</span><span class="n">best_estimator_</span><span class="p">,</span><span class="n">X_test</span><span class="p">,</span><span class="n">y_test</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plot_roc_multiclass</span><span class="p">(</span><span class="n">model_pipe</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/97e962dbed8c448e0d80f64115f8c75eaa042d0f0461c3116bec7133621f53ea.png" src="_images/97e962dbed8c448e0d80f64115f8c75eaa042d0f0461c3116bec7133621f53ea.png" />
+<img alt="_images/db98cf4fd137ee819f91d9ff018b18c3d3dd1e6513169fb17891691af55dfe47.png" src="_images/db98cf4fd137ee819f91d9ff018b18c3d3dd1e6513169fb17891691af55dfe47.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== AUC por clase =====
+High: 1.0000
+Low: 0.6497
+Medium: 0.6102
+AUC macro promedio: 0.7533
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>({0: 1.0, 1: 0.6497369312539939, 2: 0.6102392460224401}, 0.7533253945086393)
+</pre></div>
 </div>
 </div>
-<p>Podemos observar que RandomForest por el desbalanceo, muestra scores muy separados entre la clase medium y las otras 2 clases, tambien podemos apreciar que los scores de High estan en un prefecto 1, ademas predice bien los high pero no predice los high como low o medium</p>
+</div>
 </section>
-</section>
-<section id="balanceo-de-modelo">
-<h2>Balanceo de modelo<a class="headerlink" href="#balanceo-de-modelo" title="Link to this heading">#</a></h2>
+<section id="balance-de-modelos">
+<h2>Balance de modelos<a class="headerlink" href="#balance-de-modelos" title="Link to this heading">#</a></h2>
 <section id="smote">
 <h3>SMOTE<a class="headerlink" href="#smote" title="Link to this heading">#</a></h3>
 <div class="cell docutils container">
@@ -623,66 +596,66 @@ weighted avg       0.59      0.65      0.56     42539
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
-<span class="n">grid_RF_bal</span> <span class="o">=</span> <span class="n">gridsearch_pipeline</span><span class="p">(</span><span class="n">pipe_RF_bal</span><span class="p">,</span> <span class="n">param_rf</span><span class="p">,</span> <span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="n">cv</span><span class="p">,</span> <span class="n">scoring</span><span class="o">=</span><span class="n">scoring</span><span class="p">)</span>
+<span class="n">model_pipe_bal</span> <span class="o">=</span> <span class="n">pipe_RF_bal</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span><span class="n">y_train</span><span class="p">)</span>
 <span class="n">end</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Tiempo de ejecución: </span><span class="si">{</span><span class="p">(</span><span class="n">end</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="p">)</span><span class="o">/</span><span class="mi">60</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> minutos&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tiempo de ejecución: 1.92 minutos
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot; RandomForest balanceado SMOTE - Mejor score:&quot;</span><span class="p">,</span> <span class="n">grid_RF_bal</span><span class="o">.</span><span class="n">best_score_</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot; RandomForest balanceado SMOTE - Mejores parametros :&quot;</span><span class="p">,</span> <span class="n">grid_RF_bal</span><span class="o">.</span><span class="n">best_params_</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Tiempo: </span><span class="si">{</span><span class="p">(</span><span class="n">end</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="p">)</span><span class="o">/</span><span class="mi">60</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> minutos</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">evaluar_modelo</span><span class="p">(</span><span class="n">model_pipe_bal</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> RandomForest balanceado SMOTE - Mejor score: 0.6666921347018798
- RandomForest balanceado SMOTE - Mejores parametros : {&#39;model__max_depth&#39;: 15, &#39;model__n_estimators&#39;: 50}
-Tiempo: 17.43 minutos
-</pre></div>
-</div>
-</div>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">evaluar_modelo</span><span class="p">(</span><span class="n">grid_RF_bal</span><span class="o">.</span><span class="n">best_estimator_</span><span class="p">,</span><span class="n">X_test</span><span class="p">,</span><span class="n">y_test</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<img alt="_images/eef3f04619888c4dc64e1e6f0bd96c271610e1c3151edff23d9dec288816ddca.png" src="_images/eef3f04619888c4dc64e1e6f0bd96c271610e1c3151edff23d9dec288816ddca.png" />
+<img alt="_images/53f722f65a3e5c37afc8813aaf026d37e907d14498f0f9fbea6ea25ac5bcfca2.png" src="_images/53f722f65a3e5c37afc8813aaf026d37e907d14498f0f9fbea6ea25ac5bcfca2.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Classification Report:
 
               precision    recall  f1-score   support
 
-         Low       0.60      0.79      0.68     21678
-      Medium       0.40      0.21      0.28     14480
+         Low       0.60      0.78      0.68     21678
+      Medium       0.39      0.21      0.28     14480
         High       1.00      1.00      1.00      6381
 
     accuracy                           0.62     42539
-   macro avg       0.67      0.67      0.65     42539
+   macro avg       0.66      0.66      0.65     42539
 weighted avg       0.59      0.62      0.59     42539
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;Accuracy&#39;: 0.6247208444016079,
- &#39;Precision&#39;: 0.6674155966788039,
- &#39;Recall&#39;: 0.6671840054934292,
- &#39;F1-score&#39;: 0.6529827743800155,
- &#39;ROC-AUC&#39;: None}
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;Accuracy&#39;: 0.6206069724253038,
+ &#39;Precision (macro)&#39;: 0.6641846657626057,
+ &#39;Recall (macro)&#39;: 0.6649058643697975,
+ &#39;F1-score (macro)&#39;: 0.6516583237312368,
+ &#39;ROC-AUC&#39;: 0.7531261422526135}
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plot_roc_multiclass</span><span class="p">(</span><span class="n">grid_RF_bal</span><span class="o">.</span><span class="n">best_estimator_</span><span class="p">,</span><span class="n">X_test</span><span class="p">,</span><span class="n">y_test</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plot_roc_multiclass</span><span class="p">(</span><span class="n">model_pipe_bal</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/eb912cf469b977a625c18db53f64281a1b838676adadd40bccc2fcd870a05374.png" src="_images/eb912cf469b977a625c18db53f64281a1b838676adadd40bccc2fcd870a05374.png" />
+<img alt="_images/99fdc8aed35888aa7fad153392e5a05b0f426762bbaaa5275f59e3c5c0321066.png" src="_images/99fdc8aed35888aa7fad153392e5a05b0f426762bbaaa5275f59e3c5c0321066.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== AUC por clase =====
+High: 1.0000
+Low: 0.6494
+Medium: 0.6100
+AUC macro promedio: 0.7531
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>({0: 1.0, 1: 0.6494010241694905, 2: 0.6099774025883502}, 0.753126146005491)
+</pre></div>
+</div>
 </div>
 </div>
 </section>
@@ -698,66 +671,66 @@ weighted avg       0.59      0.62      0.59     42539
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
-<span class="n">grid_RF_ads</span> <span class="o">=</span> <span class="n">gridsearch_pipeline</span><span class="p">(</span><span class="n">pipe_RF_ads</span><span class="p">,</span> <span class="n">param_rf</span><span class="p">,</span> <span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="n">cv</span><span class="p">,</span> <span class="n">scoring</span><span class="o">=</span><span class="n">scoring</span><span class="p">)</span>
+<span class="n">model_pipe_ads</span> <span class="o">=</span> <span class="n">pipe_RF_ads</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span><span class="n">y_train</span><span class="p">)</span>
 <span class="n">end</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Tiempo de ejecución: </span><span class="si">{</span><span class="p">(</span><span class="n">end</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="p">)</span><span class="o">/</span><span class="mi">60</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> minutos&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tiempo de ejecución: 2.45 minutos
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot; RandomForest balanceado ADASYN - Mejor score:&quot;</span><span class="p">,</span> <span class="n">grid_RF_ads</span><span class="o">.</span><span class="n">best_score_</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot; RandomForest balanceado ADASYN - Mejores parametros :&quot;</span><span class="p">,</span> <span class="n">grid_RF_ads</span><span class="o">.</span><span class="n">best_params_</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Tiempo: </span><span class="si">{</span><span class="p">(</span><span class="n">end</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="p">)</span><span class="o">/</span><span class="mi">60</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> minutos</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">evaluar_modelo</span><span class="p">(</span><span class="n">model_pipe_ads</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> RandomForest balanceado ADASYN - Mejor score: 0.666683109518339
- RandomForest balanceado ADASYN - Mejores parametros : {&#39;model__max_depth&#39;: 15, &#39;model__n_estimators&#39;: 50}
-Tiempo: 32.53 minutos
-</pre></div>
-</div>
-</div>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">evaluar_modelo</span><span class="p">(</span><span class="n">grid_RF_ads</span><span class="o">.</span><span class="n">best_estimator_</span><span class="p">,</span><span class="n">X_test</span><span class="p">,</span><span class="n">y_test</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<img alt="_images/c4d7b7bd90449d7b3d3d5c4e710a0144775019a0321c1352e7d5a323f9a42441.png" src="_images/c4d7b7bd90449d7b3d3d5c4e710a0144775019a0321c1352e7d5a323f9a42441.png" />
+<img alt="_images/b57618d58d5d8cda9930d4b57850f2317e0d5bfacb68fae90d7b73d09a9674c2.png" src="_images/b57618d58d5d8cda9930d4b57850f2317e0d5bfacb68fae90d7b73d09a9674c2.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Classification Report:
 
               precision    recall  f1-score   support
 
-         Low       0.60      0.98      0.74     21678
-      Medium       0.38      0.02      0.04     14480
+         Low       0.60      0.81      0.69     21678
+      Medium       0.40      0.19      0.25     14480
         High       1.00      1.00      1.00      6381
 
-    accuracy                           0.66     42539
-   macro avg       0.66      0.67      0.59     42539
-weighted avg       0.58      0.66      0.54     42539
+    accuracy                           0.63     42539
+   macro avg       0.66      0.67      0.65     42539
+weighted avg       0.59      0.63      0.59     42539
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;Accuracy&#39;: 0.6552810362255812,
- &#39;Precision&#39;: 0.6592319216493002,
- &#39;Recall&#39;: 0.6660311151311078,
- &#39;F1-score&#39;: 0.5935857969237399,
- &#39;ROC-AUC&#39;: None}
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;Accuracy&#39;: 0.6261548226333482,
+ &#39;Precision (macro)&#39;: 0.6645428997903494,
+ &#39;Recall (macro)&#39;: 0.6653167437958928,
+ &#39;F1-score (macro)&#39;: 0.6469766295343176,
+ &#39;ROC-AUC&#39;: 0.7531569662907049}
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plot_roc_multiclass</span><span class="p">(</span><span class="n">grid_RF_ads</span><span class="o">.</span><span class="n">best_estimator_</span><span class="p">,</span><span class="n">X_test</span><span class="p">,</span><span class="n">y_test</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plot_roc_multiclass</span><span class="p">(</span><span class="n">model_pipe_ads</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/b240eeb730e8f1a148aca52ea0cd0b4f0e7328d40d64bd59245b67680944f582.png" src="_images/b240eeb730e8f1a148aca52ea0cd0b4f0e7328d40d64bd59245b67680944f582.png" />
+<img alt="_images/f1ae29a2bb3e686f95934b9c66639835bee5250ebc0ea027159d1bb0bf8eac79.png" src="_images/f1ae29a2bb3e686f95934b9c66639835bee5250ebc0ea027159d1bb0bf8eac79.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== AUC por clase =====
+High: 1.0000
+Low: 0.6496
+Medium: 0.6099
+AUC macro promedio: 0.7532
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>({0: 1.0, 1: 0.6495931321831787, 2: 0.6098777666889362}, 0.7531569876953899)
+</pre></div>
+</div>
 </div>
 </div>
 </section>
@@ -773,69 +746,119 @@ weighted avg       0.58      0.66      0.54     42539
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
-<span class="n">grid_RF_cw</span> <span class="o">=</span> <span class="n">gridsearch_pipeline</span><span class="p">(</span><span class="n">pipe_RF_cw</span><span class="p">,</span> <span class="n">param_rf</span><span class="p">,</span> <span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="n">cv</span><span class="p">,</span> <span class="n">scoring</span><span class="o">=</span><span class="n">scoring</span><span class="p">)</span>
+<span class="n">model_pipe_cw</span> <span class="o">=</span> <span class="n">pipe_RF_cw</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span><span class="n">y_train</span><span class="p">)</span>
 <span class="n">end</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;RF GridSearch balanceado classweight - Mejor score:&quot;</span><span class="p">,</span> <span class="n">grid_RF_cw</span><span class="o">.</span><span class="n">best_score_</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;RF GridSearch balanceado classweight - Params:&quot;</span><span class="p">,</span> <span class="n">grid_RF_cw</span><span class="o">.</span><span class="n">best_params_</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Tiempo de ejecución: </span><span class="si">{</span><span class="p">(</span><span class="n">end</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="p">)</span><span class="o">/</span><span class="mi">60</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> minutos&quot;</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>RF GridSearch balanceado classweight - Mejor score: 0.6669650286947474
-RF GridSearch balanceado classweight - Params: {&#39;model__max_depth&#39;: 15, &#39;model__n_estimators&#39;: 10}
-Tiempo de ejecución: 7.83 minutos
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tiempo de ejecución: 3.07 minutos
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">evaluar_modelo</span><span class="p">(</span><span class="n">grid_RF_cw</span><span class="o">.</span><span class="n">best_estimator_</span><span class="p">,</span><span class="n">X_test</span><span class="p">,</span><span class="n">y_test</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">evaluar_modelo</span><span class="p">(</span><span class="n">model_pipe_cw</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/78227efd6097e7c5e34d1461652c4a2e21885fda2c7e2a1cb82cb5e13dce31e0.png" src="_images/78227efd6097e7c5e34d1461652c4a2e21885fda2c7e2a1cb82cb5e13dce31e0.png" />
+<img alt="_images/f60de3a18b59719456e80880e12bea8536033356583fe605f09d1b4588223c73.png" src="_images/f60de3a18b59719456e80880e12bea8536033356583fe605f09d1b4588223c73.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Classification Report:
 
               precision    recall  f1-score   support
 
-         Low       0.59      0.57      0.58     21678
-      Medium       0.39      0.42      0.40     14480
+         Low       0.60      0.90      0.72     21678
+      Medium       0.38      0.10      0.15     14480
         High       1.00      1.00      1.00      6381
 
-    accuracy                           0.58     42539
-   macro avg       0.66      0.66      0.66     42539
-weighted avg       0.59      0.58      0.58     42539
+    accuracy                           0.64     42539
+   macro avg       0.66      0.66      0.62     42539
+weighted avg       0.59      0.64      0.57     42539
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;Accuracy&#39;: 0.5818895601683162,
- &#39;Precision&#39;: 0.6618680433071492,
- &#39;Recall&#39;: 0.661785556454363,
- &#39;F1-score&#39;: 0.6616398448453414,
- &#39;ROC-AUC&#39;: None}
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;Accuracy&#39;: 0.6401184795129176,
+ &#39;Precision (macro)&#39;: 0.6608787257187011,
+ &#39;Recall (macro)&#39;: 0.6645059927854142,
+ &#39;F1-score (macro)&#39;: 0.6236517506499254,
+ &#39;ROC-AUC&#39;: 0.7533828361209807}
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plot_roc_multiclass</span><span class="p">(</span><span class="n">grid_RF_cw</span><span class="o">.</span><span class="n">best_estimator_</span><span class="p">,</span><span class="n">X_test</span><span class="p">,</span><span class="n">y_test</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plot_roc_multiclass</span><span class="p">(</span><span class="n">model_pipe_cw</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/52cc3412f712e56f0a54c3d491ab2859d658e66189bf1eec0331785fea298df7.png" src="_images/52cc3412f712e56f0a54c3d491ab2859d658e66189bf1eec0331785fea298df7.png" />
+<img alt="_images/96cefca82a505a6d3322dc81451e5ad9e4662ed46cd8dd13b0c9c2e9a0b30926.png" src="_images/96cefca82a505a6d3322dc81451e5ad9e4662ed46cd8dd13b0c9c2e9a0b30926.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== AUC por clase =====
+High: 1.0000
+Low: 0.6499
+Medium: 0.6102
+AUC macro promedio: 0.7534
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>({0: 1.0, 1: 0.6498998049107254, 2: 0.6102487034522166}, 0.7533828407935405)
+</pre></div>
+</div>
 </div>
 </div>
 </section>
+</section>
+<section id="tabla-comparativa">
+<h2>Tabla comparativa<a class="headerlink" href="#tabla-comparativa" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>RandomForest</p></th>
+<th class="head"><p>Accuracy</p></th>
+<th class="head"><p>Precision_macro</p></th>
+<th class="head"><p>Recall_macro</p></th>
+<th class="head"><p>F1-macro</p></th>
+<th class="head"><p>AUC</p></th>
+<th class="head"><p>Tiempo en minutos</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Benchmark</p></td>
+<td><p>0.64</p></td>
+<td><p>0.66</p></td>
+<td><p>0.67</p></td>
+<td><p>0.63</p></td>
+<td><p>0.75</p></td>
+<td><p>0.85</p></td>
+</tr>
+<tr class="row-odd"><td><p>SMOTE</p></td>
+<td><p>0.62</p></td>
+<td><p>0.66</p></td>
+<td><p>0.66</p></td>
+<td><p>0.62</p></td>
+<td><p>0.75</p></td>
+<td><p>0.33</p></td>
+</tr>
+<tr class="row-even"><td><p>ADASYN</p></td>
+<td><p>0.63</p></td>
+<td><p>0.66</p></td>
+<td><p>0.67</p></td>
+<td><p>0.65</p></td>
+<td><p>0.75</p></td>
+<td><p>1.00</p></td>
+</tr>
+<tr class="row-odd"><td><p>class_weight</p></td>
+<td><p>0.64</p></td>
+<td><p>0.66</p></td>
+<td><p>0.66</p></td>
+<td><p>0.65</p></td>
+<td><p>0.75</p></td>
+<td><p>0.08</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
 </section>
 
@@ -906,16 +929,14 @@ weighted avg       0.59      0.58      0.58     42539
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#importaciones">Importaciones</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cargado-de-datos">Cargado de datos</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#funciones-usadas">Funciones usadas</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modelo-randomforest">Modelo randomforest</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluacion-de-metricas">Evaluacion de metricas</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#balanceo-de-modelo">Balanceo de modelo</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modelo-randomforest">Modelo randomforest</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#balance-de-modelos">Balance de modelos</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#smote">SMOTE</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#adasyn">ADASYN</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#class-weight-balanced">Class weight balanced</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tabla-comparativa">Tabla comparativa</a></li>
 </ul>
   </nav></div>
 
