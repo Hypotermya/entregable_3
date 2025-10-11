@@ -183,7 +183,6 @@
 <li class="toctree-l1"><a class="reference internal" href="introduccion_a_las_variables.html">Introduccion a los datos</a></li>
 <li class="toctree-l1"><a class="reference internal" href="analisis_exploratorio.html">Analisis Exploratorio de los datos</a></li>
 <li class="toctree-l1"><a class="reference internal" href="split_procesamiento.html">Split de los datos</a></li>
-
 <li class="toctree-l1"><a class="reference internal" href="logistic.html">Logistic Model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="knn.html">KNN</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bayes.html">Bayes</a></li>
@@ -193,6 +192,7 @@
 <li class="toctree-l1"><a class="reference internal" href="svm.html">SVM</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Gridsearch</a></li>
 <li class="toctree-l1"><a class="reference internal" href="conclusiones.html">Conclusiones</a></li>
+
 </ul>
 
     </div>
@@ -476,6 +476,13 @@ document.write(`
 </div>
 </div>
 </div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+</pre></div>
+</div>
+</div>
+</div>
 </section>
 <section id="cargado-de-datos">
 <h2>Cargado de datos<a class="headerlink" href="#cargado-de-datos" title="Link to this heading">#</a></h2>
@@ -576,10 +583,40 @@ document.write(`
 </pre></div>
 </div>
 </div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>KNN GridSearch balanceado ADASYN - Mejor score: 0.6384161418012904
+KNN GridSearch balanceado ADASYN - Params: {&#39;model__n_neighbors&#39;: 16}
+Tiempo: 53.56 minutos
+</pre></div>
+</div>
+</div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">evaluar_modelo</span><span class="p">(</span><span class="n">grid_knn_ads</span><span class="o">.</span><span class="n">best_estimator_</span><span class="p">,</span><span class="n">X_test</span><span class="p">,</span><span class="n">y_test</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/6694f800f9f9521425187944f89884353fa1aa5e74d84b4c63cf15a7a3206180.png" src="_images/6694f800f9f9521425187944f89884353fa1aa5e74d84b4c63cf15a7a3206180.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Classification Report:
+
+              precision    recall  f1-score   support
+
+         Low       0.60      0.58      0.59     21678
+      Medium       0.40      0.35      0.38     14480
+        High       0.71      0.99      0.83      6381
+
+    accuracy                           0.56     42539
+   macro avg       0.57      0.64      0.60     42539
+weighted avg       0.55      0.56      0.55     42539
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;Accuracy&#39;: 0.5640000940313594,
+ &#39;Precision (macro)&#39;: 0.571304708065316,
+ &#39;Recall (macro)&#39;: 0.64142408182827,
+ &#39;F1-score (macro)&#39;: 0.5981594431458225,
+ &#39;ROC-AUC&#39;: 0.7524592413491966}
 </pre></div>
 </div>
 </div>
@@ -589,6 +626,66 @@ document.write(`
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plot_roc_multiclass</span><span class="p">(</span><span class="n">grid_knn_ads</span><span class="o">.</span><span class="n">best_estimator_</span><span class="p">,</span><span class="n">X_test</span><span class="p">,</span><span class="n">y_test</span><span class="p">)</span>
 </pre></div>
 </div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/ce45c08076c63cdf29c281d9de12a32da7e8e54b9a184ff01dba11b08b5f3387.png" src="_images/ce45c08076c63cdf29c281d9de12a32da7e8e54b9a184ff01dba11b08b5f3387.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== AUC por clase =====
+High: 0.9966
+Low: 0.6505
+Medium: 0.6103
+AUC macro promedio: 0.7525
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>({0: 0.9966265155248258, 1: 0.6504542814084495, 2: 0.6102969271143146},
+ 0.7524592413491966)
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">shap</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">preprocessor</span> <span class="o">=</span> <span class="n">best_model</span><span class="o">.</span><span class="n">named_steps</span><span class="p">[</span><span class="s2">&quot;preprocesador&quot;</span><span class="p">]</span>
+
+<span class="c1"># === 2. Transformar X_test usando exactamente el mismo preprocesamiento ===</span>
+<span class="n">X_test_transformed</span> <span class="o">=</span> <span class="n">preprocessor</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
+
+<span class="c1"># Obtener nombres de las columnas finales</span>
+<span class="n">feature_names</span> <span class="o">=</span> <span class="n">preprocessor</span><span class="o">.</span><span class="n">get_feature_names_out</span><span class="p">()</span>
+
+<span class="c1"># Pasar a DataFrame para facilitar la interpretación</span>
+<span class="n">X_test_final</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">X_test_transformed</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">feature_names</span><span class="p">)</span>
+
+<span class="c1"># === 3. Extraer el modelo KNN desde el pipeline ===</span>
+<span class="n">knn_model</span> <span class="o">=</span> <span class="n">best_model</span><span class="o">.</span><span class="n">named_steps</span><span class="p">[</span><span class="s2">&quot;model&quot;</span><span class="p">]</span>  <span class="c1"># 👈 el nombre correcto es &#39;model&#39;, no &#39;knn&#39;</span>
+
+<span class="c1"># === 4. Elegir background sample para SHAP ===</span>
+<span class="c1"># Esto mejora el rendimiento (KernelExplainer es costoso)</span>
+<span class="n">X_background</span> <span class="o">=</span> <span class="n">shap</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">X_test_final</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+
+<span class="c1"># === 5. Crear explainer Kernel (apto para KNN) ===</span>
+<span class="n">explainer</span> <span class="o">=</span> <span class="n">shap</span><span class="o">.</span><span class="n">KernelExplainer</span><span class="p">(</span><span class="n">knn_model</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">,</span> <span class="n">X_background</span><span class="p">)</span>
+
+<span class="c1"># === 6. Calcular valores SHAP sobre una muestra del test ===</span>
+<span class="n">X_sample</span> <span class="o">=</span> <span class="n">shap</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">X_test_final</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">shap_values</span> <span class="o">=</span> <span class="n">explainer</span><span class="o">.</span><span class="n">shap_values</span><span class="p">(</span><span class="n">X_sample</span><span class="p">)</span>
+
+<span class="c1"># === 7. Visualizar importancia de características ===</span>
+<span class="n">shap</span><span class="o">.</span><span class="n">summary_plot</span><span class="p">(</span><span class="n">shap_values</span><span class="p">,</span> <span class="n">X_sample</span><span class="p">,</span> <span class="n">feature_names</span><span class="o">=</span><span class="n">feature_names</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>100%|██████████| 200/200 [01:54&lt;00:00,  1.75it/s]
+</pre></div>
+</div>
+<img alt="_images/be0644670d5046670ccd76b3568cbbc55ca180d357be7e7aba0ec3521d2f6e81.png" src="_images/be0644670d5046670ccd76b3568cbbc55ca180d357be7e7aba0ec3521d2f6e81.png" />
 </div>
 </div>
 </section>
@@ -628,6 +725,13 @@ document.write(`
 </pre></div>
 </div>
 </div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Best RandomForest CV score: 0.6665915534848386
+RandomForest Mejores parametros: {&#39;model__max_depth&#39;: 15, &#39;model__n_estimators&#39;: 100}
+Tiempo: 12.25 minutos
+</pre></div>
+</div>
+</div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -635,10 +739,105 @@ document.write(`
 </pre></div>
 </div>
 </div>
+<div class="cell_output docutils container">
+<img alt="_images/3e6470a9dd52787fea9f899a24ad4ea2f0c40b32c1f8a3ef6496df473b648938.png" src="_images/3e6470a9dd52787fea9f899a24ad4ea2f0c40b32c1f8a3ef6496df473b648938.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Classification Report:
+
+              precision    recall  f1-score   support
+
+         Low       0.60      0.85      0.70     21678
+      Medium       0.38      0.14      0.21     14480
+        High       1.00      1.00      1.00      6381
+
+    accuracy                           0.63     42539
+   macro avg       0.66      0.66      0.64     42539
+weighted avg       0.59      0.63      0.58     42539
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;Accuracy&#39;: 0.6306683278873504,
+ &#39;Precision (macro)&#39;: 0.6605901163579252,
+ &#39;Recall (macro)&#39;: 0.6634764548148805,
+ &#39;F1-score (macro)&#39;: 0.6361147878760299,
+ &#39;ROC-AUC&#39;: 0.7555282156448199}
+</pre></div>
+</div>
+</div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plot_roc_multiclass</span><span class="p">(</span><span class="n">grid_RF</span><span class="o">.</span><span class="n">best_estimator_</span><span class="p">,</span><span class="n">X_test</span><span class="p">,</span><span class="n">y_test</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/eacbc1bead36baac107d0c8addb296be85c539ec2662dcae8b5d9dbc76793052.png" src="_images/eacbc1bead36baac107d0c8addb296be85c539ec2662dcae8b5d9dbc76793052.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== AUC por clase =====
+High: 1.0000
+Low: 0.6517
+Medium: 0.6149
+AUC macro promedio: 0.7555
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>({0: 1.0, 1: 0.651689738977095, 2: 0.6148949079573645}, 0.7555404438629225)
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Extraer el pipeline óptimo</span>
+<span class="n">best_model</span> <span class="o">=</span> <span class="n">grid_RF</span><span class="o">.</span><span class="n">best_estimator_</span>
+
+<span class="c1"># Extraer nombres de columnas finales después del preprocesador</span>
+<span class="n">preprocessor</span> <span class="o">=</span> <span class="n">best_model</span><span class="o">.</span><span class="n">named_steps</span><span class="p">[</span><span class="s1">&#39;preprocesador&#39;</span><span class="p">]</span>  <span class="c1"># cambia el nombre si usaste otro</span>
+<span class="n">feature_names</span> <span class="o">=</span> <span class="n">preprocessor</span><span class="o">.</span><span class="n">get_feature_names_out</span><span class="p">()</span>
+
+<span class="c1"># Extraer modelo Random Forest</span>
+<span class="n">rf_model</span> <span class="o">=</span> <span class="n">best_model</span><span class="o">.</span><span class="n">named_steps</span><span class="p">[</span><span class="s1">&#39;model&#39;</span><span class="p">]</span>  <span class="c1"># cambia el nombre al de tu paso RF</span>
+
+<span class="n">importance_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s1">&#39;feature&#39;</span><span class="p">:</span> <span class="n">feature_names</span><span class="p">,</span>
+    <span class="s1">&#39;importance&#39;</span><span class="p">:</span> <span class="n">rf_model</span><span class="o">.</span><span class="n">feature_importances_</span>
+<span class="p">})</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s1">&#39;importance&#39;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">importance_df</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">20</span><span class="p">))</span>  <span class="c1"># top 20 más importantes</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                          feature  importance
+25       cat__Diagnosis_Malignant    0.208984
+19        cat__Family_History_Yes    0.165891
+15           cat__Ethnicity_Asian    0.131439
+21     cat__Iodine_Deficiency_Yes    0.111085
+8              cat__Country_India    0.094538
+20    cat__Radiation_Exposure_Yes    0.075873
+16       cat__Ethnicity_Caucasian    0.051707
+17        cat__Ethnicity_Hispanic    0.027783
+18  cat__Ethnicity_Middle Eastern    0.022130
+3                   num__T4_Level    0.012690
+1                  num__TSH_Level    0.012432
+4                num__Nodule_Size    0.012307
+2                   num__T3_Level    0.012256
+0                        num__Age    0.011593
+24              cat__Diabetes_Yes    0.006711
+22               cat__Smoking_Yes    0.006191
+23               cat__Obesity_Yes    0.005787
+6              cat__Country_China    0.005334
+10           cat__Country_Nigeria    0.005189
+5                cat__Gender_Male    0.004553
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">barh</span><span class="p">(</span><span class="n">importance_df</span><span class="p">[</span><span class="s1">&#39;feature&#39;</span><span class="p">],</span> <span class="n">importance_df</span><span class="p">[</span><span class="s1">&#39;importance&#39;</span><span class="p">])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">gca</span><span class="p">()</span><span class="o">.</span><span class="n">invert_yaxis</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;Importancia&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;Feature Importance - Random Forest&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -699,10 +898,40 @@ document.write(`
 </pre></div>
 </div>
 </div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>XGBoost balanceado SMOTE - Mejor score:  0.666872820894058
+XGBoost balanceado SMOTE - Mejores parametros : {&#39;model__colsample_bytree&#39;: 0.8, &#39;model__learning_rate&#39;: 0.1, &#39;model__max_depth&#39;: 3, &#39;model__n_estimators&#39;: 200, &#39;model__subsample&#39;: 0.8}
+Tiempo: 80.54 minutos
+</pre></div>
+</div>
+</div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">evaluar_modelo</span><span class="p">(</span><span class="n">grid_xg_bal</span><span class="o">.</span><span class="n">best_estimator_</span><span class="p">,</span><span class="n">X_test</span><span class="p">,</span><span class="n">y_test_enc</span><span class="p">,</span><span class="n">class_map</span><span class="o">=</span><span class="n">mapping</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/5d672fd0cda5697b214641d9a758a2ddec349576ecaf447b00b378ec84e7206d.png" src="_images/5d672fd0cda5697b214641d9a758a2ddec349576ecaf447b00b378ec84e7206d.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Classification Report:
+
+              precision    recall  f1-score   support
+
+         Low       0.60      0.96      0.74     21678
+      Medium       0.41      0.04      0.08     14480
+        High       1.00      1.00      1.00      6381
+
+    accuracy                           0.65     42539
+   macro avg       0.67      0.67      0.61     42539
+weighted avg       0.59      0.65      0.55     42539
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;Accuracy&#39;: 0.6527892051999342,
+ &#39;Precision (macro)&#39;: 0.6695216471364859,
+ &#39;Recall (macro)&#39;: 0.667168212649329,
+ &#39;F1-score (macro)&#39;: 0.606018670343519,
+ &#39;ROC-AUC&#39;: 0.7585158592591448}
 </pre></div>
 </div>
 </div>
@@ -712,6 +941,9 @@ document.write(`
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plot_roc_multiclass2</span><span class="p">(</span><span class="n">grid_xg_bal</span><span class="o">.</span><span class="n">best_estimator_</span><span class="p">,</span><span class="n">X_test</span><span class="p">,</span><span class="n">y_test</span><span class="p">)</span>
 </pre></div>
 </div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/be98e15c37052da6286ab349d709806a888b7e0ba694c39fcb65cdfdaf796e0d.png" src="_images/be98e15c37052da6286ab349d709806a888b7e0ba694c39fcb65cdfdaf796e0d.png" />
 </div>
 </div>
 </section>

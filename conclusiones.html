@@ -182,7 +182,6 @@
 <li class="toctree-l1"><a class="reference internal" href="introduccion_a_las_variables.html">Introduccion a los datos</a></li>
 <li class="toctree-l1"><a class="reference internal" href="analisis_exploratorio.html">Analisis Exploratorio de los datos</a></li>
 <li class="toctree-l1"><a class="reference internal" href="split_procesamiento.html">Split de los datos</a></li>
-
 <li class="toctree-l1"><a class="reference internal" href="logistic.html">Logistic Model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="knn.html">KNN</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bayes.html">Bayes</a></li>
@@ -192,6 +191,7 @@
 <li class="toctree-l1"><a class="reference internal" href="svm.html">SVM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Gridsearch.html">Gridsearch</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Conclusiones</a></li>
+
 </ul>
 
     </div>
@@ -364,7 +364,9 @@ document.write(`
   </button>
 `);
 </script>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -380,6 +382,16 @@ document.write(`
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Conclusiones</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#investigacion-en-propuesta-de-machine-learning">Investigacion en propuesta de machine learning</a></li>
+</ul>
+
+            </nav>
         </div>
     </div>
 </div>
@@ -391,7 +403,20 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="conclusiones">
 <h1>Conclusiones<a class="headerlink" href="#conclusiones" title="Link to this heading">#</a></h1>
-<p>trabajo en proceso</p>
+<p>A lo largo del proceso de experimentación y análisis, se desarrolló un enfoque integral de clasificación para la predicción del riesgo de cáncer tiroideo, utilizando técnicas avanzadas de preprocesamiento, balanceo de datos, optimización de hiperparámetros (GridSearchCV) y evaluación con métricas centradas en el AUC y el recall multiclase, con el fin de garantizar una interpretación robusta del rendimiento de los modelos.</p>
+<p>En las primeras etapas, el análisis exploratorio permitió identificar la alta correlación entre ciertas variables clínicas, así como la presencia de desbalance de clases en el conjunto de datos. Esto justificó la aplicación de técnicas como SMOTE, las cuales contribuyeron a mejorar la capacidad de los clasificadores para reconocer instancias minoritarias, especialmente en las clases Low y Medium, que tienden a ser subrepresentadas.</p>
+<p>Los resultados de las distintas pruebas mostraron que el desempeño de los modelos varía significativamente según la arquitectura y los parámetros de entrenamiento. En general, los modelos basados en árboles de decisión y boosting (como Random Forest y XGBoost) obtuvieron los valores más altos de AUC macro, alcanzando cifras entre 0.73 y 0.75, con especial dominio en la clase High, cuyo AUC fue cercano a 1.000 en varios experimentos. Sin embargo, la precisión en las clases Low y Medium se mantuvo por debajo de 0.65, evidenciando la dificultad inherente del modelo para capturar patrones menos representativos.</p>
+<p>El análisis explicativo mediante LIME y SHAP aportó una comprensión más profunda de la lógica interna de los modelos, revelando qué variables clínicas influyen más en la predicción. Por ejemplo, indicadores relacionados con el nivel hormonal, historial familiar y exposición a radiación emergieron como los factores más determinantes para la clase de alto riesgo (High), confirmando su relevancia médica.</p>
+<p>Asimismo, el proceso iterativo de tuning de modelos demostró que pequeñas variaciones en los hiperparámetros pueden mejorar marginalmente el desempeño global, aunque la ganancia tiende a estabilizarse una vez que el modelo logra una representación adecuada del espacio de características. Este hallazgo refuerza la importancia de combinar una buena selección de atributos con estrategias de interpretación y evaluación multicriterio.</p>
+<p>En síntesis, el estudio logró establecer una línea base sólida para la clasificación del riesgo de cáncer tiroideo, destacando que:</p>
+<p>XGBoost ofrece el mejor equilibrio entre rendimiento y estabilidad;</p>
+<p>Los modelos lineales (Logistic Regression) presentan un desempeño inferior, especialmente ante desbalance de clases;</p>
+<p>La incorporación de técnicas explicativas (LIME, SHAP) es esencial para la transparencia y validación clínica de los resultados;</p>
+<p>Y finalmente, el trabajo abre la puerta a la exploración de nuevos modelos —como CatBoost o TabNet— que podrían mejorar el recall multiclase, métrica prioritaria para reducir falsos negativos en contextos médicos.</p>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="investigacion-en-propuesta-de-machine-learning">
+<h1>Investigacion en propuesta de machine learning<a class="headerlink" href="#investigacion-en-propuesta-de-machine-learning" title="Link to this heading">#</a></h1>
+<p><a class="reference external" href="https://github.com/Hypotermya/Entregable_4/blob/main/Modelos_Candidatos.pdf">enlace de la investigacion</a></p>
 </section>
 
     <script type="text/x-thebe-config">
@@ -439,6 +464,23 @@ document.write(`
             </div>
             
             
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Conclusiones</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#investigacion-en-propuesta-de-machine-learning">Investigacion en propuesta de machine learning</a></li>
+</ul>
+
+  </nav></div>
+
+</div></div>
               
             
           </div>

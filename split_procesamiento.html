@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -192,6 +192,7 @@
 <li class="toctree-l1"><a class="reference internal" href="svm.html">SVM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Gridsearch.html">Gridsearch</a></li>
 <li class="toctree-l1"><a class="reference internal" href="conclusiones.html">Conclusiones</a></li>
+
 </ul>
 
     </div>
@@ -418,6 +419,7 @@ document.write(`
 </div>
 </div>
 </div>
+<p>En esta parte importamos las librerias que usaremos en nuestro split.</p>
 </section>
 <section id="cargado-de-funciones">
 <h2>Cargado de funciones<a class="headerlink" href="#cargado-de-funciones" title="Link to this heading">#</a></h2>
@@ -633,9 +635,10 @@ document.write(`
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/aceba09c8ff8e272b8d0b9b77a047734326dde34b26572acac0aa321704015fe.png" src="_images/aceba09c8ff8e272b8d0b9b77a047734326dde34b26572acac0aa321704015fe.png" />
+<img alt="_images/2c3fd9d647b5a9a8c3a92f3c7283ebc2aa499104e6f77757e5fcc148af5256e0.png" src="_images/2c3fd9d647b5a9a8c3a92f3c7283ebc2aa499104e6f77757e5fcc148af5256e0.png" />
 </div>
 </div>
+<p>La matriz de correlación muestra que la mayoría de las variables presentan bajas correlaciones entre sí, indicando ausencia de multicolinealidad y confirmando que cada variable aporta información independiente al modelo.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">vif_data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">()</span>
@@ -679,6 +682,10 @@ document.write(`
 </div>
 </div>
 </div>
+<p>Con el objetivo de evaluar la presencia de multicolinealidad entre las variables independientes, se calculó el Factor de Inflación de la Varianza (VIF) para cada una de ellas. Los valores obtenidos se encuentran en un rango comprendido entre 1.00 y 2.05, lo que indica una ausencia significativa de correlaciones fuertes entre las variables del modelo.</p>
+<p>En particular, las variables con los valores de VIF más elevados corresponden a cat__Ethnicity_Caucasian, cat__Country_India y cat__Gender_Male, con valores cercanos a 2.0. No obstante, estos niveles se consideran aceptables y no problemáticos, ya que valores de VIF inferiores a 5 suelen interpretarse como evidencia de baja multicolinealidad.</p>
+<p>Las variables numéricas (num__Age, num__TSH_Level, num__T3_Level, num__T4_Level, num__Nodule_Size) presentan valores de VIF muy próximos a 1, lo que confirma su independencia estadística respecto a las demás variables del modelo.</p>
+<p>En consecuencia, no es necesario eliminar ni transformar ninguna variable por motivos de multicolinealidad, y los resultados permiten afirmar que el conjunto de datos se encuentra adecuadamente preparado para el entrenamiento de modelos de machine learning, incluyendo el modelo XGBoost y sus variantes con técnicas de balanceo (SMOTE y ADASYN).</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">X_train</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s1">&#39;data/X_train.csv&#39;</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
@@ -690,6 +697,7 @@ document.write(`
 </div>
 </div>
 </div>
+<p>Este código exporta todos tus conjuntos de datos a archivos .csv dentro de la carpeta data/, para mantener copias limpias y reutilizables en futuras ejecuciones o análisis</p>
 </section>
 </section>
 

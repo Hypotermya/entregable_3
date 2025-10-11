@@ -183,7 +183,6 @@
 <li class="toctree-l1"><a class="reference internal" href="introduccion_a_las_variables.html">Introduccion a los datos</a></li>
 <li class="toctree-l1"><a class="reference internal" href="analisis_exploratorio.html">Analisis Exploratorio de los datos</a></li>
 <li class="toctree-l1"><a class="reference internal" href="split_procesamiento.html">Split de los datos</a></li>
-
 <li class="toctree-l1"><a class="reference internal" href="logistic.html">Logistic Model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="knn.html">KNN</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bayes.html">Bayes</a></li>
@@ -193,6 +192,7 @@
 <li class="toctree-l1"><a class="reference internal" href="svm.html">SVM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Gridsearch.html">Gridsearch</a></li>
 <li class="toctree-l1"><a class="reference internal" href="conclusiones.html">Conclusiones</a></li>
+
 </ul>
 
     </div>
@@ -466,6 +466,7 @@ document.write(`
 </div>
 </div>
 </div>
+<p>importamos las librerias</p>
 </section>
 <section id="cargado-de-datos">
 <h2>Cargado de datos<a class="headerlink" href="#cargado-de-datos" title="Link to this heading">#</a></h2>
@@ -499,6 +500,7 @@ document.write(`
 </div>
 </div>
 </div>
+<p>Cargamos los datos</p>
 </section>
 <section id="funciones-usadas">
 <h2>Funciones usadas<a class="headerlink" href="#funciones-usadas" title="Link to this heading">#</a></h2>
@@ -529,7 +531,7 @@ document.write(`
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tiempo de ejecución: 0.85 minutos
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tiempo de ejecución: 0.51 minutos
 </pre></div>
 </div>
 </div>
@@ -541,7 +543,7 @@ document.write(`
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/eb92baf3a404c777a54fe3732185a09ff75f602658808b547b1ed15535dc98ac.png" src="_images/eb92baf3a404c777a54fe3732185a09ff75f602658808b547b1ed15535dc98ac.png" />
+<img alt="_images/9b9b4db5d54256376cb78e95655908a7f1d23bc2ad66921303e8ee0a7b06b0f6.png" src="_images/9b9b4db5d54256376cb78e95655908a7f1d23bc2ad66921303e8ee0a7b06b0f6.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Classification Report:
 
               precision    recall  f1-score   support
@@ -559,7 +561,7 @@ weighted avg       0.59      0.64      0.57     42539
  &#39;Precision (macro)&#39;: 0.6641460349372256,
  &#39;Recall (macro)&#39;: 0.6656188488401392,
  &#39;F1-score (macro)&#39;: 0.6290960663696258,
- &#39;ROC-AUC&#39;: 0.753325392425478}
+ &#39;ROC-AUC&#39;: np.float64(0.753325392425478)}
 </pre></div>
 </div>
 </div>
@@ -571,7 +573,7 @@ weighted avg       0.59      0.64      0.57     42539
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/db98cf4fd137ee819f91d9ff018b18c3d3dd1e6513169fb17891691af55dfe47.png" src="_images/db98cf4fd137ee819f91d9ff018b18c3d3dd1e6513169fb17891691af55dfe47.png" />
+<img alt="_images/2014d047d89e1eaa9b8774c6ea8ff3e63734c9929ba2ad50e90d43ecb1b17b13.png" src="_images/2014d047d89e1eaa9b8774c6ea8ff3e63734c9929ba2ad50e90d43ecb1b17b13.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== AUC por clase =====
 High: 1.0000
 Low: 0.6497
@@ -579,11 +581,16 @@ Medium: 0.6102
 AUC macro promedio: 0.7533
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>({0: 1.0, 1: 0.6497369312539939, 2: 0.6102392460224401}, 0.7533253945086393)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>({0: np.float64(1.0),
+  1: np.float64(0.6497369312539939),
+  2: np.float64(0.6102392460224401)},
+ np.float64(0.7533253945086393))
 </pre></div>
 </div>
 </div>
 </div>
+<p>Este modelo muestra un avance notable en desempeño general (AUC ≈ 0.75), destacando una excelente precisión para la clase de alto riesgo y mejoras en la diferenciación de las clases baja y media.
+Aunque persiste una leve brecha entre clases, el equilibrio logrado sugiere que el modelo aprende mejor las diferencias entre los tres niveles de riesgo, con una predicción robusta y confiable para los casos más críticos.</p>
 </section>
 <section id="balance-de-modelos">
 <h2>Balance de modelos<a class="headerlink" href="#balance-de-modelos" title="Link to this heading">#</a></h2>
@@ -606,7 +613,7 @@ AUC macro promedio: 0.7533
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tiempo de ejecución: 1.92 minutos
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tiempo de ejecución: 0.99 minutos
 </pre></div>
 </div>
 </div>
@@ -618,7 +625,7 @@ AUC macro promedio: 0.7533
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/53f722f65a3e5c37afc8813aaf026d37e907d14498f0f9fbea6ea25ac5bcfca2.png" src="_images/53f722f65a3e5c37afc8813aaf026d37e907d14498f0f9fbea6ea25ac5bcfca2.png" />
+<img alt="_images/8138300cfd5e668a598584b30fbaa6cdfc67be156cae71d8592f743f5c027e63.png" src="_images/8138300cfd5e668a598584b30fbaa6cdfc67be156cae71d8592f743f5c027e63.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Classification Report:
 
               precision    recall  f1-score   support
@@ -636,7 +643,7 @@ weighted avg       0.59      0.62      0.59     42539
  &#39;Precision (macro)&#39;: 0.6641846657626057,
  &#39;Recall (macro)&#39;: 0.6649058643697975,
  &#39;F1-score (macro)&#39;: 0.6516583237312368,
- &#39;ROC-AUC&#39;: 0.7531261422526135}
+ &#39;ROC-AUC&#39;: np.float64(0.7531261422526135)}
 </pre></div>
 </div>
 </div>
@@ -648,7 +655,7 @@ weighted avg       0.59      0.62      0.59     42539
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/99fdc8aed35888aa7fad153392e5a05b0f426762bbaaa5275f59e3c5c0321066.png" src="_images/99fdc8aed35888aa7fad153392e5a05b0f426762bbaaa5275f59e3c5c0321066.png" />
+<img alt="_images/6a87e5b8cea9965a0598f02e40011f4db625e859568e29a15d02e0ea83d66cf0.png" src="_images/6a87e5b8cea9965a0598f02e40011f4db625e859568e29a15d02e0ea83d66cf0.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== AUC por clase =====
 High: 1.0000
 Low: 0.6494
@@ -656,11 +663,16 @@ Medium: 0.6100
 AUC macro promedio: 0.7531
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>({0: 1.0, 1: 0.6494010241694905, 2: 0.6099774025883502}, 0.753126146005491)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>({0: np.float64(1.0),
+  1: np.float64(0.6494010241694905),
+  2: np.float64(0.6099774025883502)},
+ np.float64(0.753126146005491))
 </pre></div>
 </div>
 </div>
 </div>
+<p>Este modelo mantiene exactamente el mismo nivel de rendimiento que el anterior.
+Las diferencias numéricas son insignificantes (menores a 0.001), lo que sugiere que ambos modelos son equivalentes en capacidad discriminativa.</p>
 </section>
 <section id="adasyn">
 <h3>ADASYN<a class="headerlink" href="#adasyn" title="Link to this heading">#</a></h3>
@@ -681,7 +693,7 @@ AUC macro promedio: 0.7531
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tiempo de ejecución: 2.45 minutos
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tiempo de ejecución: 1.06 minutos
 </pre></div>
 </div>
 </div>
@@ -693,7 +705,7 @@ AUC macro promedio: 0.7531
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/b57618d58d5d8cda9930d4b57850f2317e0d5bfacb68fae90d7b73d09a9674c2.png" src="_images/b57618d58d5d8cda9930d4b57850f2317e0d5bfacb68fae90d7b73d09a9674c2.png" />
+<img alt="_images/124111c8be12e929d49e1adca2df6782df64ced939db28aa8538857726fb2df2.png" src="_images/124111c8be12e929d49e1adca2df6782df64ced939db28aa8538857726fb2df2.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Classification Report:
 
               precision    recall  f1-score   support
@@ -711,7 +723,7 @@ weighted avg       0.59      0.63      0.59     42539
  &#39;Precision (macro)&#39;: 0.6645428997903494,
  &#39;Recall (macro)&#39;: 0.6653167437958928,
  &#39;F1-score (macro)&#39;: 0.6469766295343176,
- &#39;ROC-AUC&#39;: 0.7531569662907049}
+ &#39;ROC-AUC&#39;: np.float64(0.7531569662907049)}
 </pre></div>
 </div>
 </div>
@@ -723,7 +735,7 @@ weighted avg       0.59      0.63      0.59     42539
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/f1ae29a2bb3e686f95934b9c66639835bee5250ebc0ea027159d1bb0bf8eac79.png" src="_images/f1ae29a2bb3e686f95934b9c66639835bee5250ebc0ea027159d1bb0bf8eac79.png" />
+<img alt="_images/bb78d6007f9438f45b856eee256fe7ec5f2923711d6d40dace37b1c0c08bdd59.png" src="_images/bb78d6007f9438f45b856eee256fe7ec5f2923711d6d40dace37b1c0c08bdd59.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== AUC por clase =====
 High: 1.0000
 Low: 0.6496
@@ -731,11 +743,16 @@ Medium: 0.6099
 AUC macro promedio: 0.7532
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>({0: 1.0, 1: 0.6495931321831787, 2: 0.6098777666889362}, 0.7531569876953899)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>({0: np.float64(1.0),
+  1: np.float64(0.6495931321831787),
+  2: np.float64(0.6098777666889362)},
+ np.float64(0.7531569876953899))
 </pre></div>
 </div>
 </div>
 </div>
+<p>El modelo es virtualmente idéntico al anterior.
+Solo se observa una mejora mínima (0.0001) en el promedio macro, lo que indica que el rendimiento del modelo se mantiene estable y óptimo para la clase “High”, con rendimiento medio constante para las clases “Low” y “Medium”.</p>
 </section>
 <section id="class-weight-balanced">
 <h3>Class weight balanced<a class="headerlink" href="#class-weight-balanced" title="Link to this heading">#</a></h3>
@@ -756,7 +773,7 @@ AUC macro promedio: 0.7532
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tiempo de ejecución: 3.07 minutos
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tiempo de ejecución: 0.49 minutos
 </pre></div>
 </div>
 </div>
@@ -768,7 +785,7 @@ AUC macro promedio: 0.7532
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/f60de3a18b59719456e80880e12bea8536033356583fe605f09d1b4588223c73.png" src="_images/f60de3a18b59719456e80880e12bea8536033356583fe605f09d1b4588223c73.png" />
+<img alt="_images/fba009f33f1a19ff959fa23703514be1e6808fd62c135a66d712f38040a33825.png" src="_images/fba009f33f1a19ff959fa23703514be1e6808fd62c135a66d712f38040a33825.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Classification Report:
 
               precision    recall  f1-score   support
@@ -786,7 +803,7 @@ weighted avg       0.59      0.64      0.57     42539
  &#39;Precision (macro)&#39;: 0.6608787257187011,
  &#39;Recall (macro)&#39;: 0.6645059927854142,
  &#39;F1-score (macro)&#39;: 0.6236517506499254,
- &#39;ROC-AUC&#39;: 0.7533828361209807}
+ &#39;ROC-AUC&#39;: np.float64(0.7533828361209807)}
 </pre></div>
 </div>
 </div>
@@ -798,7 +815,7 @@ weighted avg       0.59      0.64      0.57     42539
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/96cefca82a505a6d3322dc81451e5ad9e4662ed46cd8dd13b0c9c2e9a0b30926.png" src="_images/96cefca82a505a6d3322dc81451e5ad9e4662ed46cd8dd13b0c9c2e9a0b30926.png" />
+<img alt="_images/a81060e1007c21b5e2698747b0254bcb7b2328158e189a605567483fd5f36e53.png" src="_images/a81060e1007c21b5e2698747b0254bcb7b2328158e189a605567483fd5f36e53.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== AUC por clase =====
 High: 1.0000
 Low: 0.6499
@@ -806,11 +823,16 @@ Medium: 0.6102
 AUC macro promedio: 0.7534
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>({0: 1.0, 1: 0.6498998049107254, 2: 0.6102487034522166}, 0.7533828407935405)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>({0: np.float64(1.0),
+  1: np.float64(0.6498998049107254),
+  2: np.float64(0.6102487034522166)},
+ np.float64(0.7533828407935405))
 </pre></div>
 </div>
 </div>
 </div>
+<p>El modelo muestra una pequeña mejora global, principalmente por ligeros incrementos en las clases Low y Medium.
+Aunque los cambios son marginales, indican mayor estabilidad y consistencia del modelo sin pérdida de rendimiento.</p>
 </section>
 </section>
 <section id="tabla-comparativa">
@@ -833,7 +855,7 @@ AUC macro promedio: 0.7534
 <td><p>0.67</p></td>
 <td><p>0.63</p></td>
 <td><p>0.75</p></td>
-<td><p>0.85</p></td>
+<td><p>0.51</p></td>
 </tr>
 <tr class="row-odd"><td><p>SMOTE</p></td>
 <td><p>0.62</p></td>
@@ -841,7 +863,7 @@ AUC macro promedio: 0.7534
 <td><p>0.66</p></td>
 <td><p>0.62</p></td>
 <td><p>0.75</p></td>
-<td><p>0.33</p></td>
+<td><p>0.99</p></td>
 </tr>
 <tr class="row-even"><td><p>ADASYN</p></td>
 <td><p>0.63</p></td>
@@ -849,7 +871,7 @@ AUC macro promedio: 0.7534
 <td><p>0.67</p></td>
 <td><p>0.65</p></td>
 <td><p>0.75</p></td>
-<td><p>1.00</p></td>
+<td><p>1.06</p></td>
 </tr>
 <tr class="row-odd"><td><p>class_weight</p></td>
 <td><p>0.64</p></td>
@@ -857,11 +879,12 @@ AUC macro promedio: 0.7534
 <td><p>0.66</p></td>
 <td><p>0.65</p></td>
 <td><p>0.75</p></td>
-<td><p>0.08</p></td>
+<td><p>0.49</p></td>
 </tr>
 </tbody>
 </table>
 </div>
+<p>Tabla comparativa para un analisis mas sencillo entre los diferentes modelos</p>
 </section>
 </section>
 

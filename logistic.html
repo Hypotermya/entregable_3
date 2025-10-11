@@ -183,7 +183,6 @@
 <li class="toctree-l1"><a class="reference internal" href="introduccion_a_las_variables.html">Introduccion a los datos</a></li>
 <li class="toctree-l1"><a class="reference internal" href="analisis_exploratorio.html">Analisis Exploratorio de los datos</a></li>
 <li class="toctree-l1"><a class="reference internal" href="split_procesamiento.html">Split de los datos</a></li>
-
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Logistic Model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="knn.html">KNN</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bayes.html">Bayes</a></li>
@@ -193,6 +192,7 @@
 <li class="toctree-l1"><a class="reference internal" href="svm.html">SVM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Gridsearch.html">Gridsearch</a></li>
 <li class="toctree-l1"><a class="reference internal" href="conclusiones.html">Conclusiones</a></li>
+
 </ul>
 
     </div>
@@ -532,7 +532,7 @@ document.write(`
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tiempo de ejecución: 0.23 minutos
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tiempo de ejecución: 0.10 minutos
 </pre></div>
 </div>
 </div>
@@ -545,7 +545,7 @@ document.write(`
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/0540614f5ae7ea84305de528e64ba359df054a9dac90d58622505de1308ead07.png" src="_images/0540614f5ae7ea84305de528e64ba359df054a9dac90d58622505de1308ead07.png" />
+<img alt="_images/35955637151bfff425574f33d0b1d131170ee430c05bcf996c02362eca0fe3f7.png" src="_images/35955637151bfff425574f33d0b1d131170ee430c05bcf996c02362eca0fe3f7.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Classification Report:
 
               precision    recall  f1-score   support
@@ -563,7 +563,7 @@ weighted avg       0.40      0.59      0.47     42539
  &#39;Precision (macro)&#39;: 0.42143356464092907,
  &#39;Recall (macro)&#39;: 0.566251237517668,
  &#39;F1-score (macro)&#39;: 0.47853395779435487,
- &#39;ROC-AUC&#39;: 0.7338948325316103}
+ &#39;ROC-AUC&#39;: np.float64(0.7338948325316103)}
 </pre></div>
 </div>
 </div>
@@ -576,7 +576,7 @@ weighted avg       0.40      0.59      0.47     42539
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/0ffde85c4c738f10ef20ce241da33c9a8a7e87e5891b50316cdd21ee37dd3827.png" src="_images/0ffde85c4c738f10ef20ce241da33c9a8a7e87e5891b50316cdd21ee37dd3827.png" />
+<img alt="_images/b0aefc8097b05d24af28c3b8bdb411bec9d625a02fbf46e964bbdab7a03f3e1e.png" src="_images/b0aefc8097b05d24af28c3b8bdb411bec9d625a02fbf46e964bbdab7a03f3e1e.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== AUC por clase =====
 High: 0.9579
 Low: 0.6377
@@ -584,12 +584,17 @@ Medium: 0.6061
 AUC macro promedio: 0.7339
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>({0: 0.9579406274499217, 1: 0.6376857765934167, 2: 0.6060580935514924},
- 0.733914251780824)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>({0: np.float64(0.9579406274499217),
+  1: np.float64(0.6376857765934167),
+  2: np.float64(0.6060580935514924)},
+ np.float64(0.733914251780824))
 </pre></div>
 </div>
 </div>
 </div>
+<p>El modelo muestra un excelente desempeño para la clase “High” (AUC = 0.9579), lo que indica una alta capacidad para identificar correctamente los casos de alto riesgo.
+Sin embargo, las clases “Low” (0.6377) y “Medium” (0.6061) presentan un rendimiento moderado a bajo, reflejando cierta dificultad para distinguir entre niveles de riesgo menos severos.</p>
+<p>El AUC macro promedio (0.733) confirma un rendimiento global aceptable, aunque con margen de mejora en la diferenciación de las clases minoritarias.</p>
 <p>Podemos observar que los AUC de las 3 clases en el modelo logistico normal benchmark tiene High es la que tiene mejor capacidad discriminatoria entre clases a diferencia del resto, con Low y medium tienen mas dificultades para separar las clases, con scores mas bajos de 0.64 y 0.61, por lo que se debe tomar en cuenta para mas adelante</p>
 </section>
 <section id="balanceo">
@@ -614,7 +619,7 @@ AUC macro promedio: 0.7339
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tiempo de ejecución: 0.51 minutos
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tiempo de ejecución: 0.23 minutos
 </pre></div>
 </div>
 </div>
@@ -626,7 +631,7 @@ AUC macro promedio: 0.7339
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/7cb623fc0237e4d063deb0bd71f599f82a98acbe470c86704ca67a63b0ce81a9.png" src="_images/7cb623fc0237e4d063deb0bd71f599f82a98acbe470c86704ca67a63b0ce81a9.png" />
+<img alt="_images/eb3e6e65236e5cdc908ea53fdf8326bc48c4714f5cabfe0eba71e65e3bea9c28.png" src="_images/eb3e6e65236e5cdc908ea53fdf8326bc48c4714f5cabfe0eba71e65e3bea9c28.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Classification Report:
 
               precision    recall  f1-score   support
@@ -644,7 +649,7 @@ weighted avg       0.53      0.51      0.51     42539
  &#39;Precision (macro)&#39;: 0.528656647782051,
  &#39;Recall (macro)&#39;: 0.6089235841271364,
  &#39;F1-score (macro)&#39;: 0.5491545618225436,
- &#39;ROC-AUC&#39;: 0.7354882101440374}
+ &#39;ROC-AUC&#39;: np.float64(0.7354882101440374)}
 </pre></div>
 </div>
 </div>
@@ -657,7 +662,7 @@ weighted avg       0.53      0.51      0.51     42539
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/36ca8a2836f56423f814c78afcfd38a68bf6132fbd456a0212276c615a252fce.png" src="_images/36ca8a2836f56423f814c78afcfd38a68bf6132fbd456a0212276c615a252fce.png" />
+<img alt="_images/2423368dc37cb6798d8cfbb904a9a89add6d03f647d4718e281dcaf4ce6024cd.png" src="_images/2423368dc37cb6798d8cfbb904a9a89add6d03f647d4718e281dcaf4ce6024cd.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== AUC por clase =====
 High: 0.9593
 Low: 0.6394
@@ -665,8 +670,10 @@ Medium: 0.6078
 AUC macro promedio: 0.7355
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>({0: 0.9593286439769096, 1: 0.6393591856375099, 2: 0.6077768008176929},
- 0.7355068742926003)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>({0: np.float64(0.9593286439769096),
+  1: np.float64(0.6393591856375099),
+  2: np.float64(0.6077768008176929)},
+ np.float64(0.7355068742926003))
 </pre></div>
 </div>
 </div>
@@ -693,7 +700,7 @@ AUC macro promedio: 0.7355
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tiempo de ejecución: 1.29 minutos
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tiempo de ejecución: 0.36 minutos
 </pre></div>
 </div>
 </div>
@@ -705,7 +712,7 @@ AUC macro promedio: 0.7355
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/db30b5f2f8364a0d9e602349d558f0f2e9fc7b7c450e978791158479d93c2282.png" src="_images/db30b5f2f8364a0d9e602349d558f0f2e9fc7b7c450e978791158479d93c2282.png" />
+<img alt="_images/2c7c275a2ff327e484c62ecacf6cf4863a8191052284d6d215e4e5901c7bf962.png" src="_images/2c7c275a2ff327e484c62ecacf6cf4863a8191052284d6d215e4e5901c7bf962.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Classification Report:
 
               precision    recall  f1-score   support
@@ -723,7 +730,7 @@ weighted avg       0.52      0.58      0.48     42539
  &#39;Precision (macro)&#39;: 0.5164075793252094,
  &#39;Recall (macro)&#39;: 0.6042266853908326,
  &#39;F1-score (macro)&#39;: 0.4807471612776572,
- &#39;ROC-AUC&#39;: 0.7363009719484391}
+ &#39;ROC-AUC&#39;: np.float64(0.7363009719484391)}
 </pre></div>
 </div>
 </div>
@@ -736,7 +743,7 @@ weighted avg       0.52      0.58      0.48     42539
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/349d62bdf6eb752cee7888f18ca30ce9725675237983744a31fe1a44c8331d12.png" src="_images/349d62bdf6eb752cee7888f18ca30ce9725675237983744a31fe1a44c8331d12.png" />
+<img alt="_images/98d7280223fed6e5abfbf8513ffee4d19242709bed1c004edb8adce6691bf365.png" src="_images/98d7280223fed6e5abfbf8513ffee4d19242709bed1c004edb8adce6691bf365.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== AUC por clase =====
 High: 0.9610
 Low: 0.6397
@@ -744,12 +751,17 @@ Medium: 0.6082
 AUC macro promedio: 0.7363
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>({0: 0.9610232646685806, 1: 0.6396961353451595, 2: 0.6081835158315774},
- 0.7363197768739524)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>({0: np.float64(0.9610232646685806),
+  1: np.float64(0.6396961353451595),
+  2: np.float64(0.6081835158315774)},
+ np.float64(0.7363197768739524))
 </pre></div>
 </div>
 </div>
 </div>
+<p>El modelo muestra un excelente desempeño para la clase “High” (AUC = 0.9610), lo que indica una alta capacidad para identificar correctamente los casos de alto riesgo.
+Sin embargo, las clases “Low” (0.6397) y “Medium” (0.6082) presentan un rendimiento moderado a bajo, reflejando cierta dificultad para distinguir entre niveles de riesgo menos severos.</p>
+<p>El AUC macro promedio (0.736) confirma un rendimiento global aceptable, aunque con margen de mejora en la diferenciación de las clases minoritarias.</p>
 </section>
 <section id="class-weight-balanced">
 <h3>Class weight balanced<a class="headerlink" href="#class-weight-balanced" title="Link to this heading">#</a></h3>
@@ -770,7 +782,7 @@ AUC macro promedio: 0.7363
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tiempo de ejecución: 0.24 minutos
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tiempo de ejecución: 0.09 minutos
 </pre></div>
 </div>
 </div>
@@ -782,7 +794,7 @@ AUC macro promedio: 0.7363
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/01d84cbefc3a4021e3c1a16d8a931800153fad8039039b49d82c9779224ff61d.png" src="_images/01d84cbefc3a4021e3c1a16d8a931800153fad8039039b49d82c9779224ff61d.png" />
+<img alt="_images/80753731fb80ac7f3692b01bd58dcdf7f2f0c7727b3b7e1cf0d3e50e601b557d.png" src="_images/80753731fb80ac7f3692b01bd58dcdf7f2f0c7727b3b7e1cf0d3e50e601b557d.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Classification Report:
 
               precision    recall  f1-score   support
@@ -800,7 +812,7 @@ weighted avg       0.52      0.56      0.52     42539
  &#39;Precision (macro)&#39;: 0.5233790862417881,
  &#39;Recall (macro)&#39;: 0.6069347616646784,
  &#39;F1-score (macro)&#39;: 0.5332161983292594,
- &#39;ROC-AUC&#39;: 0.7355177994122947}
+ &#39;ROC-AUC&#39;: np.float64(0.7355177994122947)}
 </pre></div>
 </div>
 </div>
@@ -813,7 +825,7 @@ weighted avg       0.52      0.56      0.52     42539
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/4078d3e6626bd3695bd507d367f7a985ec22da58e590bb4bdc07eb4f312e3a1a.png" src="_images/4078d3e6626bd3695bd507d367f7a985ec22da58e590bb4bdc07eb4f312e3a1a.png" />
+<img alt="_images/14845d5d7b56054264cb285b168f690e06412ac90721232ac6e8ca8c9ee09d0c.png" src="_images/14845d5d7b56054264cb285b168f690e06412ac90721232ac6e8ca8c9ee09d0c.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== AUC por clase =====
 High: 0.9619
 Low: 0.6377
@@ -821,12 +833,18 @@ Medium: 0.6070
 AUC macro promedio: 0.7355
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>({0: 0.9619091058667372, 1: 0.6376813473799239, 2: 0.6069629449902229},
- 0.7355364597232114)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>({0: np.float64(0.9619091058667372),
+  1: np.float64(0.6376813473799239),
+  2: np.float64(0.6069629449902229)},
+ np.float64(0.7355364597232114))
 </pre></div>
 </div>
 </div>
 </div>
+<p>El modelo muestra un excelente desempeño para la clase “High” (AUC = 0.9619), lo que indica una alta capacidad para identificar correctamente los casos de alto riesgo.
+Sin embargo, las clases “Low” (0.6377) y “Medium” (0.6070) presentan un rendimiento moderado a bajo, reflejando cierta dificultad para distinguir entre niveles de riesgo menos severos.</p>
+<p>El AUC macro promedio (0.735) confirma un rendimiento global aceptable, aunque con margen de mejora en la diferenciación de las clases minoritarias.</p>
+<p>como podemos ver, en si no es que cambie mucho en comparacion a los anteriores</p>
 </section>
 </section>
 <section id="tabla-comparativa">
@@ -849,7 +867,7 @@ AUC macro promedio: 0.7355
 <td><p>0.57</p></td>
 <td><p>0.48</p></td>
 <td><p>0.73</p></td>
-<td><p>0.51</p></td>
+<td><p>0.10</p></td>
 </tr>
 <tr class="row-odd"><td><p>SMOTE</p></td>
 <td><p>0.51</p></td>
@@ -861,19 +879,19 @@ AUC macro promedio: 0.7355
 </tr>
 <tr class="row-even"><td><p>ADASYN</p></td>
 <td><p>0.58</p></td>
-<td><p>0.52</p></td>
+<td><p>0.51</p></td>
 <td><p>0.60</p></td>
 <td><p>0.48</p></td>
 <td><p>0.74</p></td>
-<td><p>1.29</p></td>
+<td><p>0.36</p></td>
 </tr>
 <tr class="row-odd"><td><p>class_weight</p></td>
 <td><p>0.56</p></td>
+<td><p>0.52</p></td>
 <td><p>0.61</p></td>
-<td><p>0.78</p></td>
 <td><p>0.53</p></td>
-<td><p>0.74</p></td>
-<td><p>0.24</p></td>
+<td><p>0.73</p></td>
+<td><p>0.09</p></td>
 </tr>
 </tbody>
 </table>
@@ -917,232 +935,6 @@ AUC macro promedio: 0.7355
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
-<span class="ne">KeyboardInterrupt</span><span class="g g-Whitespace">                         </span>Traceback (most recent call last)
-<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">30</span><span class="p">],</span> <span class="n">line</span> <span class="mi">2</span>
-<span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
-<span class="ne">----&gt; </span><span class="mi">2</span> <span class="n">grid_log_bal</span> <span class="o">=</span> <span class="n">gridsearch_pipeline</span><span class="p">(</span><span class="n">pipe_logit_bal</span><span class="p">,</span> <span class="n">param_grid_log</span><span class="p">,</span> <span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="n">cv</span><span class="p">,</span> <span class="n">scoring</span><span class="o">=</span><span class="n">scoring</span><span class="p">)</span>
-<span class="g g-Whitespace">      </span><span class="mi">3</span> <span class="n">end</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
-
-<span class="nn">File c:\Users\User\Downloads\docs\docs\funciones.py:77,</span> in <span class="ni">gridsearch_pipeline</span><span class="nt">(pipeline, param_grid, X, y, cv, scoring)</span>
-<span class="g g-Whitespace">     </span><span class="mi">68</span> <span class="k">def</span><span class="w"> </span><span class="nf">gridsearch_pipeline</span><span class="p">(</span><span class="n">pipeline</span><span class="p">,</span> <span class="n">param_grid</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">cv</span><span class="p">,</span> <span class="n">scoring</span><span class="p">):</span>
-<span class="g g-Whitespace">     </span><span class="mi">69</span>     <span class="n">grid_search</span> <span class="o">=</span> <span class="n">GridSearchCV</span><span class="p">(</span>
-<span class="g g-Whitespace">     </span><span class="mi">70</span>         <span class="n">estimator</span><span class="o">=</span><span class="n">pipeline</span><span class="p">,</span>
-<span class="g g-Whitespace">     </span><span class="mi">71</span>         <span class="n">param_grid</span><span class="o">=</span><span class="n">param_grid</span><span class="p">,</span>
-   <span class="p">(</span><span class="o">...</span><span class="p">)</span>
-<span class="g g-Whitespace">     </span><span class="mi">74</span>         <span class="n">refit</span><span class="o">=</span><span class="s1">&#39;recall_macro&#39;</span>
-<span class="g g-Whitespace">     </span><span class="mi">75</span>     <span class="p">)</span>
-<span class="ne">---&gt; </span><span class="mi">77</span>     <span class="n">grid_search</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
-<span class="g g-Whitespace">     </span><span class="mi">78</span>     <span class="k">return</span> <span class="n">grid_search</span>
-
-<span class="nn">File c:\Users\User\miniconda3\envs\ml_venv\lib\site-packages\sklearn\base.py:1474,</span> in <span class="ni">_fit_context.&lt;locals&gt;.decorator.&lt;locals&gt;.wrapper</span><span class="nt">(estimator, *args, **kwargs)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1467</span>     <span class="n">estimator</span><span class="o">.</span><span class="n">_validate_params</span><span class="p">()</span>
-<span class="g g-Whitespace">   </span><span class="mi">1469</span> <span class="k">with</span> <span class="n">config_context</span><span class="p">(</span>
-<span class="g g-Whitespace">   </span><span class="mi">1470</span>     <span class="n">skip_parameter_validation</span><span class="o">=</span><span class="p">(</span>
-<span class="g g-Whitespace">   </span><span class="mi">1471</span>         <span class="n">prefer_skip_nested_validation</span> <span class="ow">or</span> <span class="n">global_skip_validation</span>
-<span class="g g-Whitespace">   </span><span class="mi">1472</span>     <span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1473</span> <span class="p">):</span>
-<span class="ne">-&gt; </span><span class="mi">1474</span>     <span class="k">return</span> <span class="n">fit_method</span><span class="p">(</span><span class="n">estimator</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-
-<span class="nn">File c:\Users\User\miniconda3\envs\ml_venv\lib\site-packages\sklearn\model_selection\_search.py:970,</span> in <span class="ni">BaseSearchCV.fit</span><span class="nt">(self, X, y, **params)</span>
-<span class="g g-Whitespace">    </span><span class="mi">964</span>     <span class="n">results</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_format_results</span><span class="p">(</span>
-<span class="g g-Whitespace">    </span><span class="mi">965</span>         <span class="n">all_candidate_params</span><span class="p">,</span> <span class="n">n_splits</span><span class="p">,</span> <span class="n">all_out</span><span class="p">,</span> <span class="n">all_more_results</span>
-<span class="g g-Whitespace">    </span><span class="mi">966</span>     <span class="p">)</span>
-<span class="g g-Whitespace">    </span><span class="mi">968</span>     <span class="k">return</span> <span class="n">results</span>
-<span class="ne">--&gt; </span><span class="mi">970</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_search</span><span class="p">(</span><span class="n">evaluate_candidates</span><span class="p">)</span>
-<span class="g g-Whitespace">    </span><span class="mi">972</span> <span class="c1"># multimetric is determined here because in the case of a callable</span>
-<span class="g g-Whitespace">    </span><span class="mi">973</span> <span class="c1"># self.scoring the return type is only known after calling</span>
-<span class="g g-Whitespace">    </span><span class="mi">974</span> <span class="n">first_test_score</span> <span class="o">=</span> <span class="n">all_out</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">&quot;test_scores&quot;</span><span class="p">]</span>
-
-<span class="nn">File c:\Users\User\miniconda3\envs\ml_venv\lib\site-packages\sklearn\model_selection\_search.py:1527,</span> in <span class="ni">GridSearchCV._run_search</span><span class="nt">(self, evaluate_candidates)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1525</span> <span class="k">def</span><span class="w"> </span><span class="nf">_run_search</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">evaluate_candidates</span><span class="p">):</span>
-<span class="g g-Whitespace">   </span><span class="mi">1526</span><span class="w">     </span><span class="sd">&quot;&quot;&quot;Search all candidates in param_grid&quot;&quot;&quot;</span>
-<span class="ne">-&gt; </span><span class="mi">1527</span>     <span class="n">evaluate_candidates</span><span class="p">(</span><span class="n">ParameterGrid</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">param_grid</span><span class="p">))</span>
-
-<span class="nn">File c:\Users\User\miniconda3\envs\ml_venv\lib\site-packages\sklearn\model_selection\_search.py:916,</span> in <span class="ni">BaseSearchCV.fit.&lt;locals&gt;.evaluate_candidates</span><span class="nt">(candidate_params, cv, more_results)</span>
-<span class="g g-Whitespace">    </span><span class="mi">908</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-<span class="g g-Whitespace">    </span><span class="mi">909</span>     <span class="nb">print</span><span class="p">(</span>
-<span class="g g-Whitespace">    </span><span class="mi">910</span>         <span class="s2">&quot;Fitting </span><span class="si">{0}</span><span class="s2"> folds for each of </span><span class="si">{1}</span><span class="s2"> candidates,&quot;</span>
-<span class="g g-Whitespace">    </span><span class="mi">911</span>         <span class="s2">&quot; totalling </span><span class="si">{2}</span><span class="s2"> fits&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
-<span class="g g-Whitespace">    </span><span class="mi">912</span>             <span class="n">n_splits</span><span class="p">,</span> <span class="n">n_candidates</span><span class="p">,</span> <span class="n">n_candidates</span> <span class="o">*</span> <span class="n">n_splits</span>
-<span class="g g-Whitespace">    </span><span class="mi">913</span>         <span class="p">)</span>
-<span class="g g-Whitespace">    </span><span class="mi">914</span>     <span class="p">)</span>
-<span class="ne">--&gt; </span><span class="mi">916</span> <span class="n">out</span> <span class="o">=</span> <span class="n">parallel</span><span class="p">(</span>
-<span class="g g-Whitespace">    </span><span class="mi">917</span>     <span class="n">delayed</span><span class="p">(</span><span class="n">_fit_and_score</span><span class="p">)(</span>
-<span class="g g-Whitespace">    </span><span class="mi">918</span>         <span class="n">clone</span><span class="p">(</span><span class="n">base_estimator</span><span class="p">),</span>
-<span class="g g-Whitespace">    </span><span class="mi">919</span>         <span class="n">X</span><span class="p">,</span>
-<span class="g g-Whitespace">    </span><span class="mi">920</span>         <span class="n">y</span><span class="p">,</span>
-<span class="g g-Whitespace">    </span><span class="mi">921</span>         <span class="n">train</span><span class="o">=</span><span class="n">train</span><span class="p">,</span>
-<span class="g g-Whitespace">    </span><span class="mi">922</span>         <span class="n">test</span><span class="o">=</span><span class="n">test</span><span class="p">,</span>
-<span class="g g-Whitespace">    </span><span class="mi">923</span>         <span class="n">parameters</span><span class="o">=</span><span class="n">parameters</span><span class="p">,</span>
-<span class="g g-Whitespace">    </span><span class="mi">924</span>         <span class="n">split_progress</span><span class="o">=</span><span class="p">(</span><span class="n">split_idx</span><span class="p">,</span> <span class="n">n_splits</span><span class="p">),</span>
-<span class="g g-Whitespace">    </span><span class="mi">925</span>         <span class="n">candidate_progress</span><span class="o">=</span><span class="p">(</span><span class="n">cand_idx</span><span class="p">,</span> <span class="n">n_candidates</span><span class="p">),</span>
-<span class="g g-Whitespace">    </span><span class="mi">926</span>         <span class="o">**</span><span class="n">fit_and_score_kwargs</span><span class="p">,</span>
-<span class="g g-Whitespace">    </span><span class="mi">927</span>     <span class="p">)</span>
-<span class="g g-Whitespace">    </span><span class="mi">928</span>     <span class="k">for</span> <span class="p">(</span><span class="n">cand_idx</span><span class="p">,</span> <span class="n">parameters</span><span class="p">),</span> <span class="p">(</span><span class="n">split_idx</span><span class="p">,</span> <span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">test</span><span class="p">))</span> <span class="ow">in</span> <span class="n">product</span><span class="p">(</span>
-<span class="g g-Whitespace">    </span><span class="mi">929</span>         <span class="nb">enumerate</span><span class="p">(</span><span class="n">candidate_params</span><span class="p">),</span>
-<span class="g g-Whitespace">    </span><span class="mi">930</span>         <span class="nb">enumerate</span><span class="p">(</span><span class="n">cv</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="o">**</span><span class="n">routed_params</span><span class="o">.</span><span class="n">splitter</span><span class="o">.</span><span class="n">split</span><span class="p">)),</span>
-<span class="g g-Whitespace">    </span><span class="mi">931</span>     <span class="p">)</span>
-<span class="g g-Whitespace">    </span><span class="mi">932</span> <span class="p">)</span>
-<span class="g g-Whitespace">    </span><span class="mi">934</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">out</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
-<span class="g g-Whitespace">    </span><span class="mi">935</span>     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-<span class="g g-Whitespace">    </span><span class="mi">936</span>         <span class="s2">&quot;No fits were performed. &quot;</span>
-<span class="g g-Whitespace">    </span><span class="mi">937</span>         <span class="s2">&quot;Was the CV iterator empty? &quot;</span>
-<span class="g g-Whitespace">    </span><span class="mi">938</span>         <span class="s2">&quot;Were there no candidates?&quot;</span>
-<span class="g g-Whitespace">    </span><span class="mi">939</span>     <span class="p">)</span>
-
-<span class="nn">File c:\Users\User\miniconda3\envs\ml_venv\lib\site-packages\sklearn\utils\parallel.py:67,</span> in <span class="ni">Parallel.__call__</span><span class="nt">(self, iterable)</span>
-<span class="g g-Whitespace">     </span><span class="mi">62</span> <span class="n">config</span> <span class="o">=</span> <span class="n">get_config</span><span class="p">()</span>
-<span class="g g-Whitespace">     </span><span class="mi">63</span> <span class="n">iterable_with_config</span> <span class="o">=</span> <span class="p">(</span>
-<span class="g g-Whitespace">     </span><span class="mi">64</span>     <span class="p">(</span><span class="n">_with_config</span><span class="p">(</span><span class="n">delayed_func</span><span class="p">,</span> <span class="n">config</span><span class="p">),</span> <span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">)</span>
-<span class="g g-Whitespace">     </span><span class="mi">65</span>     <span class="k">for</span> <span class="n">delayed_func</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span> <span class="ow">in</span> <span class="n">iterable</span>
-<span class="g g-Whitespace">     </span><span class="mi">66</span> <span class="p">)</span>
-<span class="ne">---&gt; </span><span class="mi">67</span> <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__call__</span><span class="p">(</span><span class="n">iterable_with_config</span><span class="p">)</span>
-
-<span class="nn">File c:\Users\User\miniconda3\envs\ml_venv\lib\site-packages\joblib\parallel.py:1986,</span> in <span class="ni">Parallel.__call__</span><span class="nt">(self, iterable)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1984</span>     <span class="n">output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_sequential_output</span><span class="p">(</span><span class="n">iterable</span><span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1985</span>     <span class="nb">next</span><span class="p">(</span><span class="n">output</span><span class="p">)</span>
-<span class="ne">-&gt; </span><span class="mi">1986</span>     <span class="k">return</span> <span class="n">output</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">return_generator</span> <span class="k">else</span> <span class="nb">list</span><span class="p">(</span><span class="n">output</span><span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1988</span> <span class="c1"># Let&#39;s create an ID that uniquely identifies the current call. If the</span>
-<span class="g g-Whitespace">   </span><span class="mi">1989</span> <span class="c1"># call is interrupted early and that the same instance is immediately</span>
-<span class="g g-Whitespace">   </span><span class="mi">1990</span> <span class="c1"># reused, this id will be used to prevent workers that were</span>
-<span class="g g-Whitespace">   </span><span class="mi">1991</span> <span class="c1"># concurrently finalizing a task from the previous call to run the</span>
-<span class="g g-Whitespace">   </span><span class="mi">1992</span> <span class="c1"># callback.</span>
-<span class="g g-Whitespace">   </span><span class="mi">1993</span> <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_lock</span><span class="p">:</span>
-
-<span class="nn">File c:\Users\User\miniconda3\envs\ml_venv\lib\site-packages\joblib\parallel.py:1914,</span> in <span class="ni">Parallel._get_sequential_output</span><span class="nt">(self, iterable)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1912</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_dispatched_batches</span> <span class="o">+=</span> <span class="mi">1</span>
-<span class="g g-Whitespace">   </span><span class="mi">1913</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_dispatched_tasks</span> <span class="o">+=</span> <span class="mi">1</span>
-<span class="ne">-&gt; </span><span class="mi">1914</span> <span class="n">res</span> <span class="o">=</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1915</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_completed_tasks</span> <span class="o">+=</span> <span class="mi">1</span>
-<span class="g g-Whitespace">   </span><span class="mi">1916</span> <span class="bp">self</span><span class="o">.</span><span class="n">print_progress</span><span class="p">()</span>
-
-<span class="nn">File c:\Users\User\miniconda3\envs\ml_venv\lib\site-packages\sklearn\utils\parallel.py:129,</span> in <span class="ni">_FuncWrapper.__call__</span><span class="nt">(self, *args, **kwargs)</span>
-<span class="g g-Whitespace">    </span><span class="mi">127</span>     <span class="n">config</span> <span class="o">=</span> <span class="p">{}</span>
-<span class="g g-Whitespace">    </span><span class="mi">128</span> <span class="k">with</span> <span class="n">config_context</span><span class="p">(</span><span class="o">**</span><span class="n">config</span><span class="p">):</span>
-<span class="ne">--&gt; </span><span class="mi">129</span>     <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">function</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-
-<span class="nn">File c:\Users\User\miniconda3\envs\ml_venv\lib\site-packages\sklearn\model_selection\_validation.py:895,</span> in <span class="ni">_fit_and_score</span><span class="nt">(estimator, X, y, scorer, train, test, verbose, parameters, fit_params, score_params, return_train_score, return_parameters, return_n_test_samples, return_times, return_estimator, split_progress, candidate_progress, error_score)</span>
-<span class="g g-Whitespace">    </span><span class="mi">893</span>         <span class="n">estimator</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="o">**</span><span class="n">fit_params</span><span class="p">)</span>
-<span class="g g-Whitespace">    </span><span class="mi">894</span>     <span class="k">else</span><span class="p">:</span>
-<span class="ne">--&gt; </span><span class="mi">895</span>         <span class="n">estimator</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="o">**</span><span class="n">fit_params</span><span class="p">)</span>
-<span class="g g-Whitespace">    </span><span class="mi">897</span> <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-<span class="g g-Whitespace">    </span><span class="mi">898</span>     <span class="c1"># Note fit time as time until error</span>
-<span class="g g-Whitespace">    </span><span class="mi">899</span>     <span class="n">fit_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">start_time</span>
-
-<span class="nn">File c:\Users\User\miniconda3\envs\ml_venv\lib\site-packages\sklearn\base.py:1474,</span> in <span class="ni">_fit_context.&lt;locals&gt;.decorator.&lt;locals&gt;.wrapper</span><span class="nt">(estimator, *args, **kwargs)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1467</span>     <span class="n">estimator</span><span class="o">.</span><span class="n">_validate_params</span><span class="p">()</span>
-<span class="g g-Whitespace">   </span><span class="mi">1469</span> <span class="k">with</span> <span class="n">config_context</span><span class="p">(</span>
-<span class="g g-Whitespace">   </span><span class="mi">1470</span>     <span class="n">skip_parameter_validation</span><span class="o">=</span><span class="p">(</span>
-<span class="g g-Whitespace">   </span><span class="mi">1471</span>         <span class="n">prefer_skip_nested_validation</span> <span class="ow">or</span> <span class="n">global_skip_validation</span>
-<span class="g g-Whitespace">   </span><span class="mi">1472</span>     <span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1473</span> <span class="p">):</span>
-<span class="ne">-&gt; </span><span class="mi">1474</span>     <span class="k">return</span> <span class="n">fit_method</span><span class="p">(</span><span class="n">estimator</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-
-<span class="nn">File c:\Users\User\miniconda3\envs\ml_venv\lib\site-packages\imblearn\pipeline.py:326,</span> in <span class="ni">Pipeline.fit</span><span class="nt">(self, X, y, **params)</span>
-<span class="g g-Whitespace">    </span><span class="mi">324</span>     <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_final_estimator</span> <span class="o">!=</span> <span class="s2">&quot;passthrough&quot;</span><span class="p">:</span>
-<span class="g g-Whitespace">    </span><span class="mi">325</span>         <span class="n">last_step_params</span> <span class="o">=</span> <span class="n">routed_params</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">steps</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]]</span>
-<span class="ne">--&gt; </span><span class="mi">326</span>         <span class="bp">self</span><span class="o">.</span><span class="n">_final_estimator</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">Xt</span><span class="p">,</span> <span class="n">yt</span><span class="p">,</span> <span class="o">**</span><span class="n">last_step_params</span><span class="p">[</span><span class="s2">&quot;fit&quot;</span><span class="p">])</span>
-<span class="g g-Whitespace">    </span><span class="mi">327</span> <span class="k">return</span> <span class="bp">self</span>
-
-<span class="nn">File c:\Users\User\miniconda3\envs\ml_venv\lib\site-packages\sklearn\base.py:1474,</span> in <span class="ni">_fit_context.&lt;locals&gt;.decorator.&lt;locals&gt;.wrapper</span><span class="nt">(estimator, *args, **kwargs)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1467</span>     <span class="n">estimator</span><span class="o">.</span><span class="n">_validate_params</span><span class="p">()</span>
-<span class="g g-Whitespace">   </span><span class="mi">1469</span> <span class="k">with</span> <span class="n">config_context</span><span class="p">(</span>
-<span class="g g-Whitespace">   </span><span class="mi">1470</span>     <span class="n">skip_parameter_validation</span><span class="o">=</span><span class="p">(</span>
-<span class="g g-Whitespace">   </span><span class="mi">1471</span>         <span class="n">prefer_skip_nested_validation</span> <span class="ow">or</span> <span class="n">global_skip_validation</span>
-<span class="g g-Whitespace">   </span><span class="mi">1472</span>     <span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1473</span> <span class="p">):</span>
-<span class="ne">-&gt; </span><span class="mi">1474</span>     <span class="k">return</span> <span class="n">fit_method</span><span class="p">(</span><span class="n">estimator</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-
-<span class="nn">File c:\Users\User\miniconda3\envs\ml_venv\lib\site-packages\sklearn\linear_model\_logistic.py:1296,</span> in <span class="ni">LogisticRegression.fit</span><span class="nt">(self, X, y, sample_weight)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1293</span> <span class="k">else</span><span class="p">:</span>
-<span class="g g-Whitespace">   </span><span class="mi">1294</span>     <span class="n">n_threads</span> <span class="o">=</span> <span class="mi">1</span>
-<span class="ne">-&gt; </span><span class="mi">1296</span> <span class="n">fold_coefs_</span> <span class="o">=</span> <span class="n">Parallel</span><span class="p">(</span><span class="n">n_jobs</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">n_jobs</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">verbose</span><span class="p">,</span> <span class="n">prefer</span><span class="o">=</span><span class="n">prefer</span><span class="p">)(</span>
-<span class="g g-Whitespace">   </span><span class="mi">1297</span>     <span class="n">path_func</span><span class="p">(</span>
-<span class="g g-Whitespace">   </span><span class="mi">1298</span>         <span class="n">X</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1299</span>         <span class="n">y</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1300</span>         <span class="n">pos_class</span><span class="o">=</span><span class="n">class_</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1301</span>         <span class="n">Cs</span><span class="o">=</span><span class="p">[</span><span class="n">C_</span><span class="p">],</span>
-<span class="g g-Whitespace">   </span><span class="mi">1302</span>         <span class="n">l1_ratio</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">l1_ratio</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1303</span>         <span class="n">fit_intercept</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">fit_intercept</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1304</span>         <span class="n">tol</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">tol</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1305</span>         <span class="n">verbose</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">verbose</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1306</span>         <span class="n">solver</span><span class="o">=</span><span class="n">solver</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1307</span>         <span class="n">multi_class</span><span class="o">=</span><span class="n">multi_class</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1308</span>         <span class="n">max_iter</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">max_iter</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1309</span>         <span class="n">class_weight</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">class_weight</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1310</span>         <span class="n">check_input</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1311</span>         <span class="n">random_state</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">random_state</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1312</span>         <span class="n">coef</span><span class="o">=</span><span class="n">warm_start_coef_</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1313</span>         <span class="n">penalty</span><span class="o">=</span><span class="n">penalty</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1314</span>         <span class="n">max_squared_sum</span><span class="o">=</span><span class="n">max_squared_sum</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1315</span>         <span class="n">sample_weight</span><span class="o">=</span><span class="n">sample_weight</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1316</span>         <span class="n">n_threads</span><span class="o">=</span><span class="n">n_threads</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1317</span>     <span class="p">)</span>
-<span class="nn">   1318     for class_, warm_start_coef_</span> in <span class="ni">zip</span><span class="nt">(classes_, warm_start_coef)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1319</span> <span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1321</span> <span class="n">fold_coefs_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">n_iter_</span> <span class="o">=</span> <span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">fold_coefs_</span><span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1322</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_iter_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">n_iter_</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)[:,</span> <span class="mi">0</span><span class="p">]</span>
-
-<span class="nn">File c:\Users\User\miniconda3\envs\ml_venv\lib\site-packages\sklearn\utils\parallel.py:67,</span> in <span class="ni">Parallel.__call__</span><span class="nt">(self, iterable)</span>
-<span class="g g-Whitespace">     </span><span class="mi">62</span> <span class="n">config</span> <span class="o">=</span> <span class="n">get_config</span><span class="p">()</span>
-<span class="g g-Whitespace">     </span><span class="mi">63</span> <span class="n">iterable_with_config</span> <span class="o">=</span> <span class="p">(</span>
-<span class="g g-Whitespace">     </span><span class="mi">64</span>     <span class="p">(</span><span class="n">_with_config</span><span class="p">(</span><span class="n">delayed_func</span><span class="p">,</span> <span class="n">config</span><span class="p">),</span> <span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">)</span>
-<span class="g g-Whitespace">     </span><span class="mi">65</span>     <span class="k">for</span> <span class="n">delayed_func</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span> <span class="ow">in</span> <span class="n">iterable</span>
-<span class="g g-Whitespace">     </span><span class="mi">66</span> <span class="p">)</span>
-<span class="ne">---&gt; </span><span class="mi">67</span> <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__call__</span><span class="p">(</span><span class="n">iterable_with_config</span><span class="p">)</span>
-
-<span class="nn">File c:\Users\User\miniconda3\envs\ml_venv\lib\site-packages\joblib\parallel.py:1986,</span> in <span class="ni">Parallel.__call__</span><span class="nt">(self, iterable)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1984</span>     <span class="n">output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_sequential_output</span><span class="p">(</span><span class="n">iterable</span><span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1985</span>     <span class="nb">next</span><span class="p">(</span><span class="n">output</span><span class="p">)</span>
-<span class="ne">-&gt; </span><span class="mi">1986</span>     <span class="k">return</span> <span class="n">output</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">return_generator</span> <span class="k">else</span> <span class="nb">list</span><span class="p">(</span><span class="n">output</span><span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1988</span> <span class="c1"># Let&#39;s create an ID that uniquely identifies the current call. If the</span>
-<span class="g g-Whitespace">   </span><span class="mi">1989</span> <span class="c1"># call is interrupted early and that the same instance is immediately</span>
-<span class="g g-Whitespace">   </span><span class="mi">1990</span> <span class="c1"># reused, this id will be used to prevent workers that were</span>
-<span class="g g-Whitespace">   </span><span class="mi">1991</span> <span class="c1"># concurrently finalizing a task from the previous call to run the</span>
-<span class="g g-Whitespace">   </span><span class="mi">1992</span> <span class="c1"># callback.</span>
-<span class="g g-Whitespace">   </span><span class="mi">1993</span> <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_lock</span><span class="p">:</span>
-
-<span class="nn">File c:\Users\User\miniconda3\envs\ml_venv\lib\site-packages\joblib\parallel.py:1914,</span> in <span class="ni">Parallel._get_sequential_output</span><span class="nt">(self, iterable)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1912</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_dispatched_batches</span> <span class="o">+=</span> <span class="mi">1</span>
-<span class="g g-Whitespace">   </span><span class="mi">1913</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_dispatched_tasks</span> <span class="o">+=</span> <span class="mi">1</span>
-<span class="ne">-&gt; </span><span class="mi">1914</span> <span class="n">res</span> <span class="o">=</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1915</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_completed_tasks</span> <span class="o">+=</span> <span class="mi">1</span>
-<span class="g g-Whitespace">   </span><span class="mi">1916</span> <span class="bp">self</span><span class="o">.</span><span class="n">print_progress</span><span class="p">()</span>
-
-<span class="nn">File c:\Users\User\miniconda3\envs\ml_venv\lib\site-packages\sklearn\utils\parallel.py:129,</span> in <span class="ni">_FuncWrapper.__call__</span><span class="nt">(self, *args, **kwargs)</span>
-<span class="g g-Whitespace">    </span><span class="mi">127</span>     <span class="n">config</span> <span class="o">=</span> <span class="p">{}</span>
-<span class="g g-Whitespace">    </span><span class="mi">128</span> <span class="k">with</span> <span class="n">config_context</span><span class="p">(</span><span class="o">**</span><span class="n">config</span><span class="p">):</span>
-<span class="ne">--&gt; </span><span class="mi">129</span>     <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">function</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-
-<span class="nn">File c:\Users\User\miniconda3\envs\ml_venv\lib\site-packages\sklearn\linear_model\_logistic.py:292,</span> in <span class="ni">_logistic_regression_path</span><span class="nt">(X, y, pos_class, Cs, fit_intercept, max_iter, tol, verbose, solver, coef, class_weight, dual, penalty, intercept_scaling, multi_class, random_state, check_input, max_squared_sum, sample_weight, l1_ratio, n_threads)</span>
-<span class="g g-Whitespace">    </span><span class="mi">289</span>     <span class="n">check_consistent_length</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
-<span class="g g-Whitespace">    </span><span class="mi">290</span> <span class="n">n_samples</span><span class="p">,</span> <span class="n">n_features</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span>
-<span class="ne">--&gt; </span><span class="mi">292</span> <span class="n">classes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
-<span class="g g-Whitespace">    </span><span class="mi">293</span> <span class="n">random_state</span> <span class="o">=</span> <span class="n">check_random_state</span><span class="p">(</span><span class="n">random_state</span><span class="p">)</span>
-<span class="g g-Whitespace">    </span><span class="mi">295</span> <span class="n">multi_class</span> <span class="o">=</span> <span class="n">_check_multi_class</span><span class="p">(</span><span class="n">multi_class</span><span class="p">,</span> <span class="n">solver</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">classes</span><span class="p">))</span>
-
-<span class="nn">File c:\Users\User\miniconda3\envs\ml_venv\lib\site-packages\numpy\lib\arraysetops.py:274,</span> in <span class="ni">unique</span><span class="nt">(ar, return_index, return_inverse, return_counts, axis, equal_nan)</span>
-<span class="g g-Whitespace">    </span><span class="mi">272</span> <span class="n">ar</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asanyarray</span><span class="p">(</span><span class="n">ar</span><span class="p">)</span>
-<span class="g g-Whitespace">    </span><span class="mi">273</span> <span class="k">if</span> <span class="n">axis</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-<span class="ne">--&gt; </span><span class="mi">274</span>     <span class="n">ret</span> <span class="o">=</span> <span class="n">_unique1d</span><span class="p">(</span><span class="n">ar</span><span class="p">,</span> <span class="n">return_index</span><span class="p">,</span> <span class="n">return_inverse</span><span class="p">,</span> <span class="n">return_counts</span><span class="p">,</span> 
-<span class="g g-Whitespace">    </span><span class="mi">275</span>                     <span class="n">equal_nan</span><span class="o">=</span><span class="n">equal_nan</span><span class="p">)</span>
-<span class="g g-Whitespace">    </span><span class="mi">276</span>     <span class="k">return</span> <span class="n">_unpack_tuple</span><span class="p">(</span><span class="n">ret</span><span class="p">)</span>
-<span class="g g-Whitespace">    </span><span class="mi">278</span> <span class="c1"># axis was specified and not None</span>
-
-<span class="nn">File c:\Users\User\miniconda3\envs\ml_venv\lib\site-packages\numpy\lib\arraysetops.py:338,</span> in <span class="ni">_unique1d</span><span class="nt">(ar, return_index, return_inverse, return_counts, equal_nan)</span>
-<span class="g g-Whitespace">    </span><span class="mi">336</span>     <span class="n">ar</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
-<span class="g g-Whitespace">    </span><span class="mi">337</span>     <span class="n">aux</span> <span class="o">=</span> <span class="n">ar</span>
-<span class="ne">--&gt; </span><span class="mi">338</span> <span class="n">mask</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">aux</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">)</span>
-<span class="g g-Whitespace">    </span><span class="mi">339</span> <span class="n">mask</span><span class="p">[:</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
-<span class="g g-Whitespace">    </span><span class="mi">340</span> <span class="k">if</span> <span class="p">(</span><span class="n">equal_nan</span> <span class="ow">and</span> <span class="n">aux</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">aux</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">kind</span> <span class="ow">in</span> <span class="s2">&quot;cfmM&quot;</span> <span class="ow">and</span>
-<span class="g g-Whitespace">    </span><span class="mi">341</span>         <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">aux</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])):</span>
-
-<span class="ne">KeyboardInterrupt</span>: 
-</pre></div>
-</div>
-</div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -1153,13 +945,16 @@ AUC macro promedio: 0.7355
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Logistic GridSearch balanceado SMOTE - Mejor score: 0.5948526373299363
-Logistic GridSearch balanceado SMOTE - Params: {&#39;model__C&#39;: 10, &#39;model__solver&#39;: &#39;saga&#39;}
-Tiempo de ejecución: 27.62 minutos
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Logistic GridSearch balanceado SMOTE - Mejor score: 0.6066070125494305
+Logistic GridSearch balanceado SMOTE - Params: {&#39;model__C&#39;: 0.01}
+Tiempo de ejecución: 3.74 minutos
 </pre></div>
 </div>
 </div>
 </div>
+<p>El modelo de Regresión Logística con balanceo mediante SMOTE alcanzó un mejor puntaje de 0.6066, utilizando un valor de regularización C = 0.01, lo que indica un modelo con mayor penalización y menor complejidad.</p>
+<p>El resultado sugiere que el modelo logra un rendimiento moderado, siendo capaz de aprovechar parcialmente los datos sintéticos generados por SMOTE para mejorar el equilibrio entre clases, aunque aún hay margen para optimizar su capacidad predictiva.</p>
+<p>El tiempo de ejecución (3.74 minutos) fue razonable, considerando la búsqueda de hiperparámetros y el proceso de sobremuestreo.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">evaluar_modelo</span><span class="p">(</span><span class="n">grid_log_bal</span><span class="o">.</span><span class="n">best_estimator_</span><span class="p">,</span><span class="n">X_test</span><span class="p">,</span><span class="n">y_test</span><span class="p">)</span>
@@ -1167,25 +962,25 @@ Tiempo de ejecución: 27.62 minutos
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/6c7e2f58a14ef0ad7937091c89bdf73d7afdbc71f761706b27f9bf466b563ba6.png" src="_images/6c7e2f58a14ef0ad7937091c89bdf73d7afdbc71f761706b27f9bf466b563ba6.png" />
+<img alt="_images/8c7c65d99dd192e77c79b23ed74483030a3e8b72d482b9cb2efdf5137edfc51c.png" src="_images/8c7c65d99dd192e77c79b23ed74483030a3e8b72d482b9cb2efdf5137edfc51c.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Classification Report:
 
               precision    recall  f1-score   support
 
-         Low       0.59      0.42      0.49     21678
+         Low       0.60      0.38      0.47     21678
       Medium       0.40      0.51      0.45     14480
-        High       0.65      0.87      0.74      6381
+        High       0.58      0.94      0.72      6381
 
-    accuracy                           0.52     42539
-   macro avg       0.55      0.60      0.56     42539
-weighted avg       0.53      0.52      0.51     42539
+    accuracy                           0.51     42539
+   macro avg       0.53      0.61      0.54     42539
+weighted avg       0.53      0.51      0.50     42539
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;Accuracy&#39;: 0.5166553045440655,
- &#39;Precision (macro)&#39;: 0.5455252003753052,
- &#39;Recall (macro)&#39;: 0.5978772316787145,
- &#39;F1-score (macro)&#39;: 0.5595095518476282,
- &#39;ROC-AUC&#39;: 0.7352185281308223}
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;Accuracy&#39;: 0.5092033193069889,
+ &#39;Precision (macro)&#39;: 0.527307294078184,
+ &#39;Recall (macro)&#39;: 0.6104785812579032,
+ &#39;F1-score (macro)&#39;: 0.5448994122184374,
+ &#39;ROC-AUC&#39;: np.float64(0.7354410852872407)}
 </pre></div>
 </div>
 </div>
@@ -1197,9 +992,27 @@ weighted avg       0.53      0.52      0.51     42539
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/181471f1b5f2c0f518c392144964e6153644512f8d1ba481e2eac93f57acfebb.png" src="_images/181471f1b5f2c0f518c392144964e6153644512f8d1ba481e2eac93f57acfebb.png" />
+<img alt="_images/586d594cb031c7f8122ba7e2e0e8d15949b742808fc57df650ba454b2d641c59.png" src="_images/586d594cb031c7f8122ba7e2e0e8d15949b742808fc57df650ba454b2d641c59.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== AUC por clase =====
+High: 0.9590
+Low: 0.6391
+Medium: 0.6081
+AUC macro promedio: 0.7355
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>({0: np.float64(0.9590422197501798),
+  1: np.float64(0.6391353721505004),
+  2: np.float64(0.6081456639610419)},
+ np.float64(0.7354599685600501))
+</pre></div>
 </div>
 </div>
+</div>
+<p>Los valores de AUC indican el desempeño del modelo para distinguir correctamente cada categoría del riesgo de cáncer de tiroides:</p>
+<p>Clase “High” (AUC = 0.9590): el modelo tiene excelente capacidad predictiva para identificar pacientes con alto riesgo.</p>
+<p>Clase “Low” (AUC = 0.6391): el rendimiento es moderado, indicando cierta dificultad para separar correctamente los casos de bajo riesgo.</p>
+<p>Clase “Medium” (AUC = 0.6081): el modelo presenta rendimiento limitado en la identificación de riesgos intermedios.</p>
+<p>El AUC macro promedio (0.7355) sugiere un buen desempeño general, aunque el modelo muestra un desequilibrio en su capacidad de discriminación entre clases, siendo más preciso para el grupo de alto riesgo que para los demás.</p>
 </section>
 </section>
 </section>

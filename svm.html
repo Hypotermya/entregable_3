@@ -183,7 +183,6 @@
 <li class="toctree-l1"><a class="reference internal" href="introduccion_a_las_variables.html">Introduccion a los datos</a></li>
 <li class="toctree-l1"><a class="reference internal" href="analisis_exploratorio.html">Analisis Exploratorio de los datos</a></li>
 <li class="toctree-l1"><a class="reference internal" href="split_procesamiento.html">Split de los datos</a></li>
-
 <li class="toctree-l1"><a class="reference internal" href="logistic.html">Logistic Model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="knn.html">KNN</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bayes.html">Bayes</a></li>
@@ -193,6 +192,7 @@
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">SVM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Gridsearch.html">Gridsearch</a></li>
 <li class="toctree-l1"><a class="reference internal" href="conclusiones.html">Conclusiones</a></li>
+
 </ul>
 
     </div>
@@ -398,6 +398,7 @@ document.write(`
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#optimizacion-computacional">Optimizacion computacional</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tabla-comparativa">Tabla Comparativa</a></li>
 </ul>
             </nav>
         </div>
@@ -472,6 +473,7 @@ document.write(`
 </div>
 </div>
 </div>
+<p>importamos las librerias</p>
 </section>
 <section id="cargado-de-datos">
 <h2>Cargado de datos<a class="headerlink" href="#cargado-de-datos" title="Link to this heading">#</a></h2>
@@ -505,6 +507,7 @@ document.write(`
 </div>
 </div>
 </div>
+<p>cargamos los datos</p>
 </section>
 <section id="funciones-usadas">
 <h2>Funciones usadas<a class="headerlink" href="#funciones-usadas" title="Link to this heading">#</a></h2>
@@ -590,6 +593,9 @@ AUC macro promedio: 0.7565
 </div>
 </div>
 </div>
+<p>El modelo presenta un <strong>excelente desempeño en la clase <em>High</em></strong> con un AUC perfecto de <strong>1.0000</strong>, indicando una separación completa entre las observaciones positivas y negativas.<br />
+Las clases <em>Low</em> (0.6542) y <em>Medium</em> (0.6152) muestran un rendimiento <strong>moderado</strong>, lo que sugiere que el modelo aún tiene cierta dificultad para discriminar entre estas categorías.<br />
+El <strong>AUC macro promedio de 0.7565</strong> refleja un rendimiento general <strong>sólido y equilibrado</strong>, evidenciando una mejora respecto a versiones anteriores y una mejor capacidad de generalización global.</p>
 </section>
 <section id="balanceo-de-modelo">
 <h2>Balanceo de modelo<a class="headerlink" href="#balanceo-de-modelo" title="Link to this heading">#</a></h2>
@@ -611,10 +617,38 @@ AUC macro promedio: 0.7565
 </pre></div>
 </div>
 </div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tiempo de ejecución: 485.55 minutos
+</pre></div>
+</div>
+</div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">evaluar_modelo</span><span class="p">(</span><span class="n">model_pipe_bal</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/09a3deb0de14e7b74a2892bc3d6d56aaea334df1dc75b255b98d65458dfe92a5.png" src="_images/09a3deb0de14e7b74a2892bc3d6d56aaea334df1dc75b255b98d65458dfe92a5.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Classification Report:
+
+              precision    recall  f1-score   support
+
+         Low       0.60      0.62      0.61     21678
+      Medium       0.40      0.38      0.39     14480
+        High       1.00      1.00      1.00      6381
+
+    accuracy                           0.60     42539
+   macro avg       0.67      0.67      0.67     42539
+weighted avg       0.59      0.60      0.59     42539
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;Accuracy&#39;: 0.5965584522438233,
+ &#39;Precision (macro)&#39;: 0.6673516060509949,
+ &#39;Recall (macro)&#39;: 0.6673370278733929,
+ &#39;F1-score (macro)&#39;: 0.6671582166472559,
+ &#39;ROC-AUC&#39;: 0.7567071895764254}
 </pre></div>
 </div>
 </div>
@@ -625,7 +659,22 @@ AUC macro promedio: 0.7565
 </pre></div>
 </div>
 </div>
+<div class="cell_output docutils container">
+<img alt="_images/213bb9a6315d3a2995494c76d7ef2f51ec63ed22c6cd645da8b21703db4c70e7.png" src="_images/213bb9a6315d3a2995494c76d7ef2f51ec63ed22c6cd645da8b21703db4c70e7.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== AUC por clase =====
+High: 1.0000
+Low: 0.6546
+Medium: 0.6155
+AUC macro promedio: 0.7567
+</pre></div>
 </div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>({0: 1.0, 1: 0.6545848292543064, 2: 0.6155367394749698}, 0.7567219480926943)
+</pre></div>
+</div>
+</div>
+</div>
+<p>El modelo Smote actual mantiene el rendimiento perfecto para la clase High y presenta ligeras mejoras en las clases Low y Medium, lo que se refleja en un incremento mínimo del AUC macro promedio (de 0.7565 a 0.7567).
+Aunque la mejora es marginal, indica una mayor estabilidad y consistencia del modelo al clasificar las tres categorías, especialmente en los casos menos representados.</p>
 </section>
 <section id="adasyn">
 <h3>ADASYN<a class="headerlink" href="#adasyn" title="Link to this heading">#</a></h3>
@@ -645,10 +694,38 @@ AUC macro promedio: 0.7565
 </pre></div>
 </div>
 </div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tiempo de ejecución: 344.86 minutos
+</pre></div>
+</div>
+</div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">evaluar_modelo</span><span class="p">(</span><span class="n">model_pipe_ads</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/1cfeae952e4e73a50db175a9f6806a4c315ba3fe5eb2428afb741b906fa4b516.png" src="_images/1cfeae952e4e73a50db175a9f6806a4c315ba3fe5eb2428afb741b906fa4b516.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Classification Report:
+
+              precision    recall  f1-score   support
+
+         Low       0.60      0.93      0.73     21678
+      Medium       0.38      0.07      0.11     14480
+        High       1.00      1.00      1.00      6381
+
+    accuracy                           0.65     42539
+   macro avg       0.66      0.66      0.61     42539
+weighted avg       0.58      0.65      0.56     42539
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;Accuracy&#39;: 0.6455252826817743,
+ &#39;Precision (macro)&#39;: 0.6591887070983403,
+ &#39;Recall (macro)&#39;: 0.664671739066535,
+ &#39;F1-score (macro)&#39;: 0.6129466381999906,
+ &#39;ROC-AUC&#39;: 0.7541789640630358}
 </pre></div>
 </div>
 </div>
@@ -659,7 +736,22 @@ AUC macro promedio: 0.7565
 </pre></div>
 </div>
 </div>
+<div class="cell_output docutils container">
+<img alt="_images/61c9f84c976c73eefc1f8a8ec06badcee4fcf5a55c6be5f54db4a9b37f7e92eb.png" src="_images/61c9f84c976c73eefc1f8a8ec06badcee4fcf5a55c6be5f54db4a9b37f7e92eb.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>===== AUC por clase =====
+High: 1.0000
+Low: 0.6510
+Medium: 0.6115
+AUC macro promedio: 0.7542
+</pre></div>
 </div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>({0: 1.0, 1: 0.6509952270238155, 2: 0.6115416651652921}, 0.7541937667862052)
+</pre></div>
+</div>
+</div>
+</div>
+<p>El nuevo modelo mantiene un rendimiento perfecto en la clase High, pero muestra una ligera disminución en las clases Low y Medium, lo que reduce el AUC macro promedio en 0.0025 puntos.
+Aunque la caída es leve, sugiere que el modelo anterior ofrecía una mayor capacidad de generalización, especialmente para las clases minoritarias.</p>
 </section>
 </section>
 <section id="optimizacion-computacional">
@@ -688,10 +780,41 @@ AUC macro promedio: 0.7565
 </pre></div>
 </div>
 </div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tiempo de ejecución: 0.16 minutos
+</pre></div>
+</div>
+</div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">evaluar_modelo</span><span class="p">(</span><span class="n">model_pipe_opt</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[Aviso] No se pudo calcular AUC: This &#39;Pipeline&#39; has no attribute &#39;predict_proba&#39;
+</pre></div>
+</div>
+<img alt="_images/ad8cb65cec58260f2c9d73c4c606e0715d789323b328d8e99a86edb5266116ef.png" src="_images/ad8cb65cec58260f2c9d73c4c606e0715d789323b328d8e99a86edb5266116ef.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Classification Report:
+
+              precision    recall  f1-score   support
+
+         Low       0.59      0.40      0.48     21678
+      Medium       0.40      0.51      0.45     14480
+        High       0.63      0.91      0.75      6381
+
+    accuracy                           0.52     42539
+   macro avg       0.54      0.61      0.56     42539
+weighted avg       0.53      0.52      0.51     42539
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;Accuracy&#39;: 0.5174310632595971,
+ &#39;Precision (macro)&#39;: 0.5421664216198195,
+ &#39;Recall (macro)&#39;: 0.6091075162503112,
+ &#39;F1-score (macro)&#39;: 0.5592099943428509,
+ &#39;ROC-AUC&#39;: None}
 </pre></div>
 </div>
 </div>
@@ -702,6 +825,64 @@ AUC macro promedio: 0.7565
 </pre></div>
 </div>
 </div>
+<div class="cell_output docutils container">
+<img alt="_images/4624970cb9a2862cc5a4c14f9df2ec4871040e74198f1ec63d0261fd6b2ecc98.png" src="_images/4624970cb9a2862cc5a4c14f9df2ec4871040e74198f1ec63d0261fd6b2ecc98.png" />
+</div>
+</div>
+<p>Los resultados muestran un AUC macro promedio de 0.34, indicando un bajo desempeño general.</p>
+<p>La clase High (0.04) presenta una capacidad casi nula para discriminar correctamente.</p>
+<p>La clase Low (0.36) mejora ligeramente, pero sigue siendo débil.</p>
+<p>La clase Medium (0.61) es la única con un rendimiento moderado.</p>
+<p>En conjunto, el modelo no logra diferenciar bien entre las clases, lo que sugiere la necesidad de ajustar el preprocesamiento, el balance de clases o los hiperparámetros para mejorar la capacidad predictiva.</p>
+</section>
+<section id="tabla-comparativa">
+<h2>Tabla Comparativa<a class="headerlink" href="#tabla-comparativa" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>SVM</p></th>
+<th class="head"><p>Accuracy</p></th>
+<th class="head"><p>Precision_macro</p></th>
+<th class="head"><p>Recall_macro</p></th>
+<th class="head"><p>F1-macro</p></th>
+<th class="head"><p>AUC</p></th>
+<th class="head"><p>Tiempo en minutos</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>SVC</p></td>
+<td><p>0.66</p></td>
+<td><p>0.53</p></td>
+<td><p>0.67</p></td>
+<td><p>0.58</p></td>
+<td><p>0.76</p></td>
+<td><p>461.75</p></td>
+</tr>
+<tr class="row-odd"><td><p>SMOTE</p></td>
+<td><p>0.60</p></td>
+<td><p>0.68</p></td>
+<td><p>0.68</p></td>
+<td><p>0.68</p></td>
+<td><p>0.76</p></td>
+<td><p>485.55</p></td>
+</tr>
+<tr class="row-even"><td><p>ADASYN</p></td>
+<td><p>0.65</p></td>
+<td><p>0.66</p></td>
+<td><p>0.66</p></td>
+<td><p>0.61</p></td>
+<td><p>0.75</p></td>
+<td><p>344.86</p></td>
+</tr>
+<tr class="row-odd"><td><p>Optimizado</p></td>
+<td><p>0.52</p></td>
+<td><p>0.54</p></td>
+<td><p>0.61</p></td>
+<td><p>0.56</p></td>
+<td><p>None</p></td>
+<td><p>0.16</p></td>
+</tr>
+</tbody>
+</table>
 </div>
 </section>
 </section>
@@ -780,6 +961,7 @@ AUC macro promedio: 0.7565
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#optimizacion-computacional">Optimizacion computacional</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tabla-comparativa">Tabla Comparativa</a></li>
 </ul>
   </nav></div>
 
