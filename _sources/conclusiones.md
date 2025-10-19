@@ -21,4 +21,36 @@ Y finalmente, el trabajo abre la puerta a la exploración de nuevos modelos —c
 
 # Investigacion en propuesta de machine learning
 
-[enlace de la investigacion](https://github.com/Hypotermya/Entregable_4/blob/main/Modelos_Candidatos.pdf)
+## Modelos derivados o mejorados de KNN, RandomForest y XGBoost (no usados en estudios de Thyroid Cancer)
+
+Los siguientes enfoques fueron identificados en *Clasificacion.txt* y no aparecen en los estudios de cáncer de tiroides, lo que los hace relevantes y originales para incorporar en investigaciones futuras:
+
+| **Modelo Base** | **Variante Mejorada Encontrada en Clasificacion.txt** | **¿Qué Mejora?** | **Potencial para el Proyecto** |
+|------------------|-------------------------------------------------------|------------------|-------------------------------|
+| **Random Forest (RF)** | Stacking/Voting Ensemble usando RF como base | Combina RF con SVM, ANN o Boosting → mejora la estabilidad en clasificación multiclase | Integrable en un *ensamble final* junto con los mejores modelos actuales |
+| **Random Forest (RF)** | Feature Importance + RF optimizado con Grid/GA | Ajuste automático de hiperparámetros → aumento en Recall y precisión | Ideal para elevar el *Recall* sin cambiar de familia de modelos |
+| **KNN** | KNN híbrido con selección de características (PCA/ReliefF) | Reduce ruido y mejora precisión en clases minoritarias | Útil para datasets con alta dimensionalidad |
+| **XGBoost** | XGBoost combinado con técnicas de balanceo (SMOTE/ADASYN) | Combate el desbalance y mejora el F1-Score en problemas multiclase | Aplicable cuando existen clases poco representadas |
+| **XGBoost + AutoML** | Integrado en sistemas AutoML/Multi-task | Auto-tuning de hiperparámetros sin intervención manual | Permite comparar tu XGBoost manual con versiones automatizadas |
+
+---
+
+### Técnicas no presentes en *ThyroidCancer.txt*, 100 % reutilizables
+
+- **Stacked Ensembles** con RF, KNN o XGBoost  
+- **Optimización** mediante Algoritmos Genéticos o Grid Search avanzado  
+- **Híbridos con SMOTE/ADASYN** orientados a mejorar *Recall*  
+- **Reducción de dimensionalidad previa a KNN** (PCA, ReliefF, LDA)
+
+---
+
+### Relevancia para el proyecto
+
+| **Si ya se usó…** | **Posible innovación** |
+|--------------------|------------------------|
+| KNN base | KNN + selección de características o distancia adaptativa (MKNN) |
+| RandomForest básico | RF + Stacking o RF + optimización evolutiva |
+| XGBoost tradicional | XGBoost + SMOTE/ADASYN o integración en meta-ensemble |
+
+
+[enlace de la investigacion](https://www.sciencedirect.com/science/article/pii/S2215016125003553?via%3Dihub)
